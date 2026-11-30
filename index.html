@@ -4,7 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <meta name="description" content="Formulario oficial de envío de Maison de Fiore – La Casa de Flor.">
-  <title>Formulario de Envío — Maison de Fiore</title>
+  <title>Maison de Fiore — Formulario de Envío</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
+    rel="stylesheet"
+  >
   <link rel="stylesheet" href="./css/styles.css">
   <script src="./js/app.js" defer></script>
 </head>
@@ -23,46 +29,41 @@
           <div id="brandLogoFallback" class="brand-logo-fallback hidden" aria-hidden="true">MF</div>
         </div>
         <h1 class="brand-title">Maison de Fiore</h1>
-        <p class="brand-sub">Formulario de Envío — La Casa de Flor</p>
+        <p class="brand-sub">La Casa de Flor · Registro de Envío</p>
+        <div class="header-divider" aria-hidden="true"></div>
       </header>
 
       <aside class="banner-corte" aria-label="Aviso de hora de corte">
-        ⏰ <b>Hora de corte (11:30 AM):</b> Tienes tiempo para registrar tu envío de agencia hasta las <b>11:30 AM</b> del día de despacho (Lunes o Jueves). Si registras después de esa hora, tu paquete pasará automáticamente a la siguiente salida.
+        <strong>Hora de corte · 11:30 AM</strong> — Despachos de agencia los lunes y jueves. Los registros posteriores pasan a la siguiente salida.
       </aside>
 
       <div class="steps-bar" role="tablist" aria-label="Progreso del formulario">
-        <div id="pill-paso1" class="step-pill activo" role="tab" aria-selected="true">1. Tus Datos</div>
-        <div id="pill-paso2" class="step-pill" role="tab" aria-selected="false">2. Destino y Fecha</div>
+        <div id="pill-paso1" class="step-pill activo" role="tab" aria-selected="true">1. Tus datos</div>
+        <div id="pill-paso2" class="step-pill" role="tab" aria-selected="false">2. Destino y fecha</div>
       </div>
 
       <!-- PASO 1: IDENTIFICACIÓN -->
-      <section id="seccionPaso1" aria-label="Paso 1: Tus Datos">
-        <div id="bannerGuiaPaso1" class="banner-cliente-guia">
-          <div class="banner-cliente-guia-title">✨ ¿Ya eres clienta o te registraste antes?</div>
-          <div>
-            Solo ingresa <b>un dato (tu Celular o DNI)</b> y presiona <b>🔍 Buscar</b>. Cargaremos tus datos automáticamente y solo completarás lo que falte.
-          </div>
-          <div class="banner-cliente-tip">
-            📱 <b>Importante:</b> Asegúrate de ingresar el <b>número de celular con el que nos escribiste, nos pasaste en el Live o actualizaste</b> para ubicarte al instante.
-          </div>
-        </div>
+      <section id="seccionPaso1" aria-label="Paso 1: Tus datos">
+        <p id="bannerGuiaPaso1" class="banner-cliente-guia">
+          Ingresa tu celular o DNI para cargar tus datos.
+        </p>
 
         <div id="cardClienteVerificado" class="verified-card hidden" aria-live="polite">
           <div class="verified-header">
-            <div id="verifTitulo" class="verified-title">✅ Clienta encontrada</div>
+            <div id="verifTitulo" class="verified-title">Clienta verificada</div>
             <span id="verifBadgePrendas" class="verified-badge hidden"></span>
           </div>
           <div id="verifListaDatos" class="verified-rows"></div>
           <div class="verified-actions">
-            <button type="button" id="btnToggleEditPaso1" class="btn-mini-edit">✏️ Modificar mis datos</button>
-            <button type="button" id="btnReiniciarBusqueda" class="btn-mini-reset">🔄 Buscar otra clienta</button>
+            <button type="button" id="btnToggleEditPaso1" class="btn-mini-edit">Modificar datos</button>
+            <button type="button" id="btnReiniciarBusqueda" class="btn-mini-reset">Buscar otra clienta</button>
           </div>
         </div>
 
         <div id="wrap-celular" class="field-group">
           <label for="celular">
-            Celular (9 dígitos):
-            <span id="tag-falta-cel" class="campo-faltante-tag hidden">Completar</span>
+            Celular
+            <span id="tag-falta-cel" class="campo-faltante-tag hidden">Requerido</span>
           </label>
           <div class="input-search-row">
             <input
@@ -70,16 +71,15 @@
               id="celular"
               inputmode="numeric"
               autocomplete="tel"
-              placeholder="Ej: 987654321"
             >
-            <button type="button" id="btnBuscarCel" class="btn-buscar-inline">🔍 Buscar</button>
+            <button type="button" id="btnBuscarCel" class="btn-buscar-inline">Buscar</button>
           </div>
         </div>
 
         <div id="wrap-dni" class="field-group">
           <label for="dni">
-            DNI (8 dígitos):
-            <span id="tag-falta-dni" class="campo-faltante-tag hidden">Completar</span>
+            DNI
+            <span id="tag-falta-dni" class="campo-faltante-tag hidden">Requerido</span>
           </label>
           <div class="input-search-row">
             <input
@@ -87,98 +87,105 @@
               id="dni"
               maxlength="8"
               inputmode="numeric"
-              placeholder="8 dígitos"
             >
-            <button type="button" id="btnBuscarDni" class="btn-buscar-inline">🔍 Buscar</button>
+            <button type="button" id="btnBuscarDni" class="btn-buscar-inline">Buscar</button>
           </div>
         </div>
 
         <div id="wrap-nombre" class="field-group">
           <label for="nombre">
-            Nombre y Apellidos Completos (o Usuario de TikTok):
-            <span id="tag-falta-nom" class="campo-faltante-tag hidden">Completar</span>
+            Nombre completo o usuario de TikTok
+            <span id="tag-falta-nom" class="campo-faltante-tag hidden">Requerido</span>
           </label>
           <input
             type="text"
             id="nombre"
             autocomplete="name"
-            placeholder="Ej: María Flores Pérez"
           >
         </div>
 
         <button type="button" class="btn-primary" id="btnVerificar">
-          🔍 Confirmar y Continuar
+          Confirmar y continuar
         </button>
       </section>
 
       <!-- PASO 2: DESTINO Y FECHA -->
-      <section id="seccionPaso2" class="hidden" aria-label="Paso 2: Destino y Fecha">
+      <section id="seccionPaso2" class="hidden" aria-label="Paso 2: Destino y fecha">
         <div class="user-bar">
-          <span id="txtResumenCliente">👤 Clienta verificada</span>
-          <button type="button" id="btnEditarPaso1DesdePaso2" class="btn-link-inline">Editar datos</button>
+          <span id="txtResumenCliente">Clienta verificada</span>
+          <button type="button" id="btnEditarPaso1DesdePaso2" class="btn-link-inline">Editar</button>
         </div>
 
         <!-- DIRECCIÓN GUARDADA -->
         <div id="bloqueDireccionGuardada" class="saved-addr-card hidden">
           <div class="saved-addr-header">
-            <b class="saved-addr-title">📍 Tu destino guardado</b>
-            <button type="button" id="btnModificarDirGuardada" class="btn-mini-edit">✏️ Modificar dirección</button>
+            <strong class="saved-addr-title">Destino guardado</strong>
+            <button type="button" id="btnModificarDirGuardada" class="btn-mini-edit">Modificar</button>
           </div>
           <div id="txtDirGuardadaDetalle" class="saved-addr-detail"></div>
-          <div class="saved-addr-hint">
-            ✅ Si sigue siendo tu misma agencia o dirección, solo elige tu <b>fecha de envío</b> abajo.
-          </div>
+          <p class="saved-addr-hint">
+            Si mantienes este destino, selecciona tu fecha de envío abajo.
+          </p>
         </div>
 
         <!-- SELECTOR DE NUEVA DIRECCIÓN / AGENCIA -->
         <div id="bloqueEditarDestino">
           <div id="wrapVolverDirGuardada" class="wrap-volver-dir hidden">
-            <button type="button" id="btnUsarDirGuardada" class="btn-mini-edit">↩️ Usar mi dirección guardada</button>
+            <button type="button" id="btnUsarDirGuardada" class="btn-mini-edit">Usar destino guardado</button>
           </div>
 
-          <label for="selModalidad">¿Cómo quieres recibir tu pedido?</label>
-          <select id="selModalidad">
-            <option value="Shalom">🚚 Retiro en Agencia Shalom (Nacional)</option>
-            <option value="Olva Courier">📦 Envío por Olva Courier</option>
-            <option value="Delivery Huánuco">🛵 Delivery en Huánuco (Coordinación libre)</option>
-          </select>
+          <div class="field-group">
+            <label for="selModalidad">Modalidad de envío</label>
+            <select id="selModalidad">
+              <option value="Shalom">Agencia Shalom (Nacional)</option>
+              <option value="Olva Courier">Olva Courier</option>
+              <option value="Delivery Huánuco">Delivery en Huánuco</option>
+            </select>
+          </div>
 
           <!-- SHALOM -->
           <div id="bloqueShalom" class="shalom-box">
-            <label for="inpBusqRapidaShalom" class="label-search-highlight">🔎 Búsqueda rápida por ciudad, distrito o sede:</label>
-            <input
-              type="text"
-              id="inpBusqRapidaShalom"
-              placeholder="Ej: Huánuco, Jr Mayro, Los Olivos, Arequipa..."
-              autocomplete="off"
-            >
-            <div id="boxResultadosRapidos" class="search-results hidden" role="listbox" aria-label="Resultados de agencias Shalom"></div>
+            <div class="field-group">
+              <label for="inpBusqRapidaShalom" class="label-compact">Buscar por ciudad, distrito o sede</label>
+              <input
+                type="text"
+                id="inpBusqRapidaShalom"
+                autocomplete="off"
+              >
+              <div id="boxResultadosRapidos" class="search-results hidden" role="listbox" aria-label="Resultados de agencias Shalom"></div>
+            </div>
 
-            <div class="divider-text">— O selecciona paso a paso —</div>
+            <div class="divider-text">o selecciona paso a paso</div>
 
-            <label for="shlDep" class="label-compact">1. Departamento:</label>
-            <select id="shlDep">
-              <option value="">Selecciona departamento...</option>
-            </select>
+            <div class="field-group">
+              <label for="shlDep" class="label-compact">Departamento</label>
+              <select id="shlDep">
+                <option value="">Seleccionar</option>
+              </select>
+            </div>
 
-            <label for="shlProv">2. Provincia:</label>
-            <select id="shlProv" disabled>
-              <option value="">Selecciona provincia...</option>
-            </select>
+            <div class="field-group">
+              <label for="shlProv">Provincia</label>
+              <select id="shlProv" disabled>
+                <option value="">Seleccionar</option>
+              </select>
+            </div>
 
-            <label for="shlAgencia">3. Agencia Shalom:</label>
-            <select id="shlAgencia" disabled>
-              <option value="">Selecciona agencia...</option>
-            </select>
+            <div class="field-group">
+              <label for="shlAgencia">Agencia Shalom</label>
+              <select id="shlAgencia" disabled>
+                <option value="">Seleccionar</option>
+              </select>
+            </div>
 
             <div id="bloqueServicioShalom" class="section-block hidden">
-              <label for="shlTipoServicio" class="label-compact">4. Tipo de Envío Shalom:</label>
+              <label for="shlTipoServicio" class="label-compact">Tipo de envío</label>
               <select id="shlTipoServicio">
-                <option value="Terrestre">🚚 Terrestre (Normal)</option>
-                <option value="Aéreo">✈️ Aéreo</option>
+                <option value="Terrestre">Terrestre</option>
+                <option value="Aéreo">Aéreo</option>
               </select>
               <div id="avisoAereoPorConfirmar" class="aviso-aereo hidden">
-                ⚠️ <b>Aviso sobre Envío Aéreo:</b> La modalidad aérea para esta agencia está sujeta a confirmación con Shalom. Si no estuviera disponible para este destino, tu paquete será despachado automáticamente por <b>vía Terrestre</b> sin retrasar tu envío.
+                La modalidad aérea está sujeta a confirmación con Shalom. De no estar disponible, se despachará por vía terrestre sin retrasos.
               </div>
             </div>
 
@@ -187,52 +194,62 @@
 
           <!-- OLVA COURIER -->
           <div id="bloqueOlva" class="section-block hidden">
-            <label for="olvaUbigeo">Departamento, Provincia y Distrito:</label>
-            <input type="text" id="olvaUbigeo" placeholder="Ej: Lima - Lima - Miraflores">
+            <div class="field-group">
+              <label for="olvaUbigeo">Departamento, provincia y distrito</label>
+              <input type="text" id="olvaUbigeo">
+            </div>
 
-            <label for="olvaDireccion">Dirección Exacta (o Sede Olva si recoges en oficina):</label>
-            <input type="text" id="olvaDireccion" placeholder="Av. / Calle / Número / Referencia...">
+            <div class="field-group">
+              <label for="olvaDireccion">Dirección exacta o sede Olva</label>
+              <input type="text" id="olvaDireccion">
+            </div>
 
             <div class="info-box">
-              📦 <b>Nota Olva Courier:</b> La tarifa de envío de Olva se cotiza según peso y destino, y te la confirmaremos por WhatsApp.
+              La tarifa de Olva Courier se cotiza según peso y destino y se confirma por WhatsApp.
             </div>
           </div>
 
           <!-- DELIVERY HUÁNUCO -->
           <div id="bloqueHuanuco" class="section-block hidden">
-            <label for="btnGps">Ubicación en Tiempo Real (Opcional pero recomendado):</label>
-            <button type="button" id="btnGps" class="btn-gps">
-              📍 Enviar mi Ubicación Actual (Google Maps)
-            </button>
-            <iframe id="mapaPreview" class="map-frame" title="Vista previa de ubicación GPS" loading="lazy"></iframe>
+            <div class="field-group">
+              <label for="btnGps">Ubicación actual (opcional)</label>
+              <button type="button" id="btnGps" class="btn-gps">
+                Compartir ubicación actual
+              </button>
+              <iframe id="mapaPreview" class="map-frame" title="Vista previa de ubicación GPS" loading="lazy"></iframe>
+            </div>
 
-            <label for="huanucoDireccion">Dirección Exacta en Huánuco (Jr. / Calle / Número):</label>
-            <input type="text" id="huanucoDireccion" placeholder="Ej: Jr. Dos de Mayo 1240 - Huánuco">
+            <div class="field-group">
+              <label for="huanucoDireccion">Dirección exacta en Huánuco</label>
+              <input type="text" id="huanucoDireccion">
+            </div>
 
-            <label for="huanucoReferencia">Referencia (Color de casa, portón, frente a qué está):</label>
-            <input type="text" id="huanucoReferencia" placeholder="Ej: Casa de 2 pisos portón negro...">
+            <div class="field-group">
+              <label for="huanucoReferencia">Referencia</label>
+              <input type="text" id="huanucoReferencia">
+            </div>
 
             <div class="info-box">
-              🛵 <b>Delivery Huánuco:</b> Puedes elegir cualquier día. Coordinaremos contigo por WhatsApp la <b>tarifa según tu zona y la hora exacta</b> de entrega.
+              Coordinaremos por WhatsApp la tarifa según tu zona y la hora exacta de entrega.
             </div>
           </div>
         </div>
 
         <!-- FECHA DE ENVÍO DELIVERY HUÁNUCO -->
         <div id="bloqueFechaHuanuco" class="date-block hidden">
-          <label for="selFechaHuanuco">Fecha deseada de entrega en Huánuco (Libre):</label>
+          <label for="selFechaHuanuco">Fecha deseada de entrega</label>
           <select id="selFechaHuanuco"></select>
         </div>
 
         <!-- FECHA DE ENVÍO AGENCIA -->
         <div id="bloqueFechaAgencia" class="date-block">
-          <label for="selFechaAgencia">Fecha de Envío:</label>
+          <label for="selFechaAgencia">Fecha de envío</label>
           <select id="selFechaAgencia"></select>
           <div id="avisoSaltoCorte" class="banner-salto hidden"></div>
         </div>
 
         <button type="button" class="btn-primary" id="btnEnviar">
-          Agendar y ver resumen 📅
+          Agendar y ver resumen
         </button>
       </section>
 
@@ -241,19 +258,23 @@
 
     <!-- RESUMEN FINAL -->
     <section class="card card-finalizado hidden" id="cardFinalizado" aria-label="Resumen de registro exitoso">
-      <div class="success-check" aria-hidden="true">✓</div>
-      <h2 class="final-title">¡Registro Exitoso!</h2>
+      <div class="success-check" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2 class="final-title">Registro confirmado</h2>
       <p class="final-subtitle">
-        Tu solicitud ya quedó guardada en el sistema de <b>Maison de Fiore</b>.
+        Tu solicitud ha sido guardada en Maison de Fiore.
       </p>
 
       <div id="boxResumenFinal" class="resumen-box"></div>
 
       <a id="btnEnviarWspFinal" href="#" target="_blank" rel="noopener noreferrer" class="btn-wsp">
-        📲 Enviar por WhatsApp
+        Confirmar por WhatsApp
       </a>
       <p class="final-footnote">
-        Presiona el botón verde para confirmar tu despacho por WhatsApp.
+        Presiona el botón para enviar tu resumen por WhatsApp.
       </p>
     </section>
   </main>
