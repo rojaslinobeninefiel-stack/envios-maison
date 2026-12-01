@@ -54,9 +54,23 @@ function limpiarPrefijoEmpresaLocal(str) {
 }
 
 function limpiarCelularWeb(val) {
-  let s = String(val || '').trim().replace(/^\+?\s*51[\s\-]*/, '').replace(/\D/g, '');
-  if (s.length === 11 && s.startsWith('519')) s = s.slice(2);
+  let s = String(val || '')
+    .trim()
+    .replace(/^\(?\s*(?:\+|00)?\s*51\s*\)?[\s\-]*/, '')
+    .replace(/\D/g, '');
+  if (s.length >= 11 && s.startsWith('519')) s = s.slice(2);
   return s.slice(0, 9);
+}
+
+function limpiarDniWeb(val) {
+  return String(val || '').replace(/\D/g, '').slice(0, 8);
+}
+
+function esNombreRecojoValido(nom) {
+  const s = String(nom || '').trim().replace(/\s+/g, ' ');
+  if (!s || s.includes('@') || /^cel:\s*9\d{8}$/i.test(s)) return false;
+  const palabras = s.split(' ').filter(Boolean);
+  return palabras.length >= 2 && s.length >= 3;
 }
 
 function normalizarTexto(s) {
@@ -66,10 +80,51 @@ function normalizarTexto(s) {
     .replace(/[\u0300-\u036f]/g, '');
 }
 
-function formatearFechaCorta(d) {
-  const dd = ('0' + d.getDate()).slice(-2);
-  const mm = ('0' + (d.getMonth() + 1)).slice(-2);
-  return `${dd}/${mm}/${d.getFullYear()}`;
+function obtenerAhoraPeru() {
+  const ahora = new Date();
+  try {
+    const partes = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Lima',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23'
+    }).formatToParts(ahora);
+
+    const map = {};
+    for (const p of partes) {
+      if (p.type !== 'literal') map[p.type] = Number(p.value);
+    }
+    const hora = map.hour === 24 ? 0 : map.hour;
+    return {
+      year: map.year,
+      month: map.month,
+      day: map.day,
+      hour: hora,
+      minute: map.minute,
+      fechaBaseUTC: new Date(Date.UTC(map.year, map.month - 1, map.day, 12, 0, 0))
+    };
+  } catch (e) {
+    const limaMs = ahora.getTime() - 5 * 60 * 60 * 1000;
+    const d = new Date(limaMs);
+    return {
+      year: d.getUTCFullYear(),
+      month: d.getUTCMonth() + 1,
+      day: d.getUTCDate(),
+      hour: d.getUTCHours(),
+      minute: d.getUTCMinutes(),
+      fechaBaseUTC: new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 12, 0, 0))
+    };
+  }
+}
+
+function formatearFechaCortaUTC(d) {
+  const dd = ('0' + d.getUTCDate()).slice(-2);
+  const mm = ('0' + (d.getUTCMonth() + 1)).slice(-2);
+  return `${dd}/${mm}/${d.getUTCFullYear()}`;
 }
 
 function detectarModalidadDesdeEmpresa(empStr) {
@@ -88,7 +143,6 @@ function detectarModalidadDesdeEmpresa(empStr) {
 
 function mostrarAlerta(texto, tipo) {
   const a = document.getElementById('alerta');
-  a.innerText = texto;
   a.className = 'alerta visible';
   if (tipo === 'error') {
     a.classList.add('alerta--error');
@@ -97,12 +151,43 @@ function mostrarAlerta(texto, tipo) {
   } else {
     a.classList.add('alerta--success');
   }
+  a.textContent = texto;
+}
+
+function mostrarAlertaConAcciones(texto, tipo, acciones) {
+  const a = document.getElementById('alerta');
+  a.className = 'alerta visible';
+  if (tipo === 'error') {
+    a.classList.add('alerta--error');
+  } else if (tipo === 'warn') {
+    a.classList.add('alerta--warn');
+  } else {
+    a.classList.add('alerta--success');
+  }
+
+  a.innerHTML = '';
+  const msg = document.createElement('p');
+  msg.className = 'alerta-msg';
+  msg.textContent = texto;
+  a.appendChild(msg);
+
+  const wrap = document.createElement('div');
+  wrap.className = 'alerta-actions';
+  acciones.forEach(acc => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = acc.primario ? 'btn-alerta-pri' : 'btn-alerta-sec';
+    btn.textContent = acc.texto;
+    btn.addEventListener('click', acc.onClick);
+    wrap.appendChild(btn);
+  });
+  a.appendChild(wrap);
 }
 
 function ocultarAlerta() {
   const a = document.getElementById('alerta');
   a.className = 'alerta';
-  a.innerText = '';
+  a.innerHTML = '';
 }
 
 // ============================================================================
@@ -167,13 +252,15 @@ function manejarEnterCampoBusqueda(e, campo) {
 async function buscarClientaPorDato(campo) {
   if (clienteVerificadoEnExcel) return;
   const celInp = limpiarCelularWeb(document.getElementById('celular').value);
-  const dniInp = document.getElementById('dni').value.replace(/\D/g, '').slice(0, 8);
+  const dniInp = limpiarDniWeb(document.getElementById('dni').value);
+  document.getElementById('celular').value = celInp;
+  document.getElementById('dni').value = dniInp;
 
   if (campo === 'celular' && !/^9\d{8}$/.test(celInp)) {
-    return mostrarAlerta('⚠️ Ingresa tu número de celular de 9 dígitos (que empiece con 9) para buscarte.', 'error');
+    return mostrarAlerta('Ingresa un celular válido de 9 dígitos.', 'error');
   }
   if (campo === 'dni' && !/^\d{8}$/.test(dniInp)) {
-    return mostrarAlerta('⚠️ Ingresa tu DNI de 8 dígitos para buscarte.', 'error');
+    return mostrarAlerta('Ingresa un DNI válido de 8 dígitos.', 'error');
   }
 
   const btnCel = document.getElementById('btnBuscarCel');
@@ -182,8 +269,8 @@ async function buscarClientaPorDato(campo) {
   btnCel.disabled = true;
   btnDni.disabled = true;
   btnMain.disabled = true;
-  if (campo === 'celular') btnCel.innerText = '⏳...';
-  else btnDni.innerText = '⏳...';
+  if (campo === 'celular') btnCel.innerText = 'Buscando...';
+  else btnDni.innerText = 'Buscando...';
   ocultarAlerta();
 
   try {
@@ -200,8 +287,8 @@ async function buscarClientaPorDato(campo) {
     btnCel.disabled = false;
     btnDni.disabled = false;
     btnMain.disabled = false;
-    btnCel.innerText = '🔍 Buscar';
-    btnDni.innerText = '🔍 Buscar';
+    btnCel.innerText = 'Buscar';
+    btnDni.innerText = 'Buscar';
 
     if (data && data.wspTienda) wspTiendaBackend = limpiarCelularWeb(data.wspTienda);
 
@@ -210,18 +297,15 @@ async function buscarClientaPorDato(campo) {
     } else {
       clienteVerificadoEnExcel = false;
       datosVerificados = null;
-      mostrarAlerta(
-        '⚠️ No encontramos tu registro con ese dato. Asegúrate de usar el número con el que nos escribiste, pasaste en el Live o actualizaste; o completa los campos abajo para continuar.',
-        'warn'
-      );
+      mostrarAlerta('No encontramos tu registro. Completa tus datos para continuar.', 'warn');
     }
   } catch (err) {
     btnCel.disabled = false;
     btnDni.disabled = false;
     btnMain.disabled = false;
-    btnCel.innerText = '🔍 Buscar';
-    btnDni.innerText = '🔍 Buscar';
-    mostrarAlerta('⚠️ No se pudo conectar en este momento. Completa tus datos y presiona Continuar.', 'warn');
+    btnCel.innerText = 'Buscar';
+    btnDni.innerText = 'Buscar';
+    mostrarAlerta('Sin conexión en este momento. Completa tus datos y continúa.', 'warn');
   }
 }
 
@@ -231,7 +315,7 @@ function aplicarDatosClienteEncontrado(data, celIngresado, dniIngresado, preserv
   modoEdicionPaso1 = false;
   paso2Inicializado = false;
 
-  const dniManual = document.getElementById('dni').value.replace(/\D/g, '').slice(0, 8);
+  const dniManual = limpiarDniWeb(document.getElementById('dni').value);
   const celManual = limpiarCelularWeb(document.getElementById('celular').value);
   const nomManual = document.getElementById('nombre').value.trim();
 
@@ -241,14 +325,14 @@ function aplicarDatosClienteEncontrado(data, celIngresado, dniIngresado, preserv
   const dniFinal =
     preservarManuales && /^\d{8}$/.test(dniManual)
       ? dniManual
-      : String(data.dni || dniIngresado || dniManual || '').replace(/\D/g, '').slice(0, 8);
+      : limpiarDniWeb(data.dni || dniIngresado || dniManual || '');
 
   const celFinal =
     preservarManuales && /^9\d{8}$/.test(celManual)
       ? celManual
       : limpiarCelularWeb(data.celular || celIngresado || celManual || '');
 
-  const nomFinal = preservarManuales && nomManual.length >= 3 ? nomManual : nomBackend || nomManual;
+  const nomFinal = preservarManuales && esNombreRecojoValido(nomManual) ? nomManual : nomBackend || nomManual;
 
   document.getElementById('dni').value = dniFinal;
   document.getElementById('celular').value = celFinal;
@@ -275,13 +359,13 @@ function aplicarDatosClienteEncontrado(data, celIngresado, dniIngresado, preserv
 }
 
 function renderEstadoVerificadoPaso1() {
-  const dniVal = document.getElementById('dni').value.replace(/\D/g, '').slice(0, 8);
+  const dniVal = limpiarDniWeb(document.getElementById('dni').value);
   const celVal = limpiarCelularWeb(document.getElementById('celular').value);
   const nomVal = document.getElementById('nombre').value.trim();
 
   const tieneDni = /^\d{8}$/.test(dniVal);
   const tieneCel = /^9\d{8}$/.test(celVal);
-  const tieneNom = nomVal.length >= 3 && !/^cel:\s*9\d{8}$/i.test(nomVal);
+  const tieneNom = esNombreRecojoValido(nomVal);
   const tieneDir = Boolean(datosVerificados && datosVerificados.destino);
 
   document.getElementById('bannerGuiaPaso1').classList.add('hidden');
@@ -295,7 +379,7 @@ function renderEstadoVerificadoPaso1() {
 
   const badgePr = document.getElementById('verifBadgePrendas');
   if (datosVerificados && datosVerificados.prendas > 0) {
-    badgePr.innerText = `🛍️ ${datosVerificados.prendas} prenda(s)`;
+    badgePr.innerText = `${datosVerificados.prendas} prenda(s)`;
     badgePr.classList.remove('hidden');
   } else {
     badgePr.classList.add('hidden');
@@ -313,7 +397,7 @@ function renderEstadoVerificadoPaso1() {
   }
 
   document.getElementById('verifListaDatos').innerHTML =
-    filas.join('') || '<div class="verified-empty-msg">Completa tus datos faltantes abajo para actualizar tu ficha.</div>';
+    filas.join('') || '<div class="verified-empty-msg">Completa los datos pendientes para continuar.</div>';
 
   const mostrarCel = modoEdicionPaso1 || !tieneCel;
   const mostrarDni = modoEdicionPaso1 || !tieneDni;
@@ -328,17 +412,17 @@ function renderEstadoVerificadoPaso1() {
   document.getElementById('tag-falta-nom').classList.toggle('hidden', tieneNom);
 
   document.getElementById('btnToggleEditPaso1').innerText = modoEdicionPaso1
-    ? '👁️ Ocultar campos completos'
-    : '✏️ Modificar mis datos';
+    ? 'Ocultar campos completos'
+    : 'Modificar datos';
 
   const faltanDatos = !tieneCel || !tieneDni || !tieneNom;
   const btnMain = document.getElementById('btnVerificar');
   if (modoEdicionPaso1) {
-    btnMain.innerText = '✅ Guardar cambios y Continuar ➡️';
+    btnMain.innerText = 'Guardar cambios y continuar';
   } else if (faltanDatos) {
-    btnMain.innerText = '✅ Completar datos y Continuar ➡️';
+    btnMain.innerText = 'Completar datos y continuar';
   } else {
-    btnMain.innerText = '➡️ Continuar a Destino y Fecha';
+    btnMain.innerText = 'Continuar a destino y fecha';
   }
 }
 
@@ -371,19 +455,22 @@ function reiniciarBusquedaPaso1() {
   document.getElementById('tag-falta-cel').classList.add('hidden');
   document.getElementById('tag-falta-dni').classList.add('hidden');
   document.getElementById('tag-falta-nom').classList.add('hidden');
-  document.getElementById('btnVerificar').innerText = '🔍 Confirmar y Continuar';
+  document.getElementById('btnVerificar').innerText = 'Confirmar y continuar';
   ocultarAlerta();
   document.getElementById('celular').focus();
 }
 
 async function verificarDatosPaso1() {
-  const dni = document.getElementById('dni').value.replace(/\D/g, '').slice(0, 8);
+  const dni = limpiarDniWeb(document.getElementById('dni').value);
   const cel = limpiarCelularWeb(document.getElementById('celular').value);
-  const nom = document.getElementById('nombre').value.trim();
+  const nom = document.getElementById('nombre').value.trim().replace(/\s+/g, ' ');
+  document.getElementById('dni').value = dni;
+  document.getElementById('celular').value = cel;
+  document.getElementById('nombre').value = nom;
 
-  if (!/^9\d{8}$/.test(cel)) return mostrarAlerta('⚠️ El celular debe tener 9 dígitos y empezar con 9.', 'error');
-  if (!/^\d{8}$/.test(dni)) return mostrarAlerta('⚠️ El DNI debe tener exactamente 8 números.', 'error');
-  if (!nom || nom.length < 3) return mostrarAlerta('⚠️ Ingresa tu nombre y apellidos completos.', 'error');
+  if (!/^9\d{8}$/.test(cel)) return mostrarAlerta('Ingresa un celular válido de 9 dígitos.', 'error');
+  if (!/^\d{8}$/.test(dni)) return mostrarAlerta('Ingresa un DNI válido de 8 dígitos.', 'error');
+  if (!esNombreRecojoValido(nom)) return mostrarAlerta('Ingresa tu nombre y apellido.', 'error');
 
   if (clienteVerificadoEnExcel) {
     if (datosVerificados) {
@@ -403,7 +490,7 @@ async function verificarDatosPaso1() {
 
   const btn = document.getElementById('btnVerificar');
   btn.disabled = true;
-  btn.innerText = '⏳ Verificando en el sistema...';
+  btn.innerText = 'Verificando...';
   ocultarAlerta();
 
   try {
@@ -417,40 +504,71 @@ async function verificarDatosPaso1() {
     const resp = await fetch(`${URL_BACKEND}?${qs}`, { method: 'GET', redirect: 'follow' });
     const data = JSON.parse(await resp.text());
     btn.disabled = false;
-    btn.innerText = '🔍 Confirmar y Continuar';
+    btn.innerText = 'Confirmar y continuar';
 
     if (data && data.wspTienda) wspTiendaBackend = limpiarCelularWeb(data.wspTienda);
 
     if (data && data.encontrado) {
+      const dniBD = limpiarDniWeb(data.dni || '');
+      const celBD = limpiarCelularWeb(data.celular || '');
+
+      // Conflicto: mismo celular con otro DNI registrado, o mismo DNI con otro celular registrado
+      const conflictoDni = Boolean(dniBD && dniBD !== dni);
+      const conflictoCel = Boolean(celBD && celBD !== cel);
+
+      if (conflictoDni || conflictoCel) {
+        const mensajeConflicto = conflictoDni
+          ? `Dato registrado con DNI ****${dniBD.slice(-4)}.`
+          : `Dato registrado con Celular *****${celBD.slice(-4)}.`;
+        const campoEnfocar = conflictoDni ? 'dni' : 'celular';
+
+        mostrarAlertaConAcciones(mensajeConflicto, 'warn', [
+          {
+            texto: 'Corregir',
+            onClick: () => {
+              ocultarAlerta();
+              document.getElementById(campoEnfocar).focus();
+            }
+          },
+          {
+            texto: 'Actualizar',
+            primario: true,
+            onClick: () => {
+              ocultarAlerta();
+              aplicarDatosClienteEncontrado(data, cel, dni, true);
+              prepararPaso2(`Clienta verificada: ${nom}`);
+            }
+          }
+        ]);
+        return;
+      }
+
       aplicarDatosClienteEncontrado(data, cel, dni, true);
       prepararPaso2(`Clienta verificada: ${nom}`);
     } else {
       intentosVerificacion++;
       if (intentosVerificacion === 1) {
-        mostrarAlerta(
-          '⚠️ No encontramos tu registro con estos datos. Asegúrate de haber colocado el número con el que nos escribiste o pasaste en el Live, y vuelve a presionar el botón.',
-          'warn'
-        );
-        btn.innerText = '✔️ Mis datos están correctos (Continuar)';
+        mostrarAlerta('No encontramos tu registro. Revisa tus datos y vuelve a confirmar.', 'warn');
+        btn.innerText = 'Continuar con estos datos';
       } else {
         clienteVerificadoEnExcel = false;
         nombreOficialDetectado = nom;
         datosVerificados = null;
-        prepararPaso2(`👤 Clienta: ${nom}`);
+        prepararPaso2(`Clienta: ${nom}`);
       }
     }
   } catch (err) {
     btn.disabled = false;
-    btn.innerText = '🔍 Confirmar y Continuar';
+    btn.innerText = 'Confirmar y continuar';
     intentosVerificacion++;
     if (intentosVerificacion === 1) {
-      mostrarAlerta('⚠️ Revisa tus datos y vuelve a tocar el botón para continuar.', 'warn');
-      btn.innerText = '✔️ Mis datos están correctos (Continuar)';
+      mostrarAlerta('Sin conexión para verificar. Revisa tus datos y vuelve a confirmar.', 'warn');
+      btn.innerText = 'Continuar con estos datos';
     } else {
       clienteVerificadoEnExcel = false;
       nombreOficialDetectado = nom;
       datosVerificados = null;
-      prepararPaso2(`👤 Clienta: ${nom}`);
+      prepararPaso2(`Clienta: ${nom}`);
     }
   }
 }
@@ -705,47 +823,45 @@ function elegirDesdeBusquedaRapida(idx) {
 }
 
 // ============================================================================
-// FECHAS DE ENVÍO Y GEOLOCALIZACIÓN
+// FECHAS DE ENVÍO (HORA PERÚ: America/Lima) Y GEOLOCALIZACIÓN
 // ============================================================================
 function generarFechasAgenciaConCorte() {
-  const ahora = new Date();
-  const horaDec = ahora.getHours() + ahora.getMinutes() / 60;
+  const peru = obtenerAhoraPeru();
+  const horaDec = peru.hour + peru.minute / 60;
   const pasoCorteHoy = horaDec >= 11.5;
 
   const opciones = [];
   let saltoMensaje = '';
-  const iter = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
+  const iter = new Date(peru.fechaBaseUTC.getTime());
   let contLunes = 0;
   let contJueves = 0;
 
   for (let i = 0; i < 30 && (contLunes < 3 || contJueves < 3); i++) {
-    const ds = iter.getDay();
+    const ds = iter.getUTCDay();
     const esHoy = i === 0;
     if (ds === 1 && contLunes < 3) {
       if (esHoy && pasoCorteHoy) {
-        saltoMensaje =
-          '⏰ Pasó la hora de corte (11:30 AM) para la salida de este Lunes. Tu pedido se programará automáticamente para la siguiente salida disponible.';
+        saltoMensaje = 'Pasó el corte de las 11:30 AM (hora Perú). Se mostrará la siguiente salida disponible.';
       } else {
-        const fStr = formatearFechaCorta(iter);
-        opciones.push({ label: `📅 Lunes ${fStr} (Despacho Normal - Gratis)`, val: `Lunes ${fStr}` });
+        const fStr = formatearFechaCortaUTC(iter);
+        opciones.push({ label: `Lunes ${fStr} (Despacho normal - Gratis)`, val: `Lunes ${fStr}` });
         contLunes++;
       }
     } else if (ds === 4 && contJueves < 3) {
       if (esHoy && pasoCorteHoy) {
-        saltoMensaje =
-          '⏰ Pasó la hora de corte (11:30 AM) para la salida de este Jueves. Tu pedido se programará automáticamente para la siguiente salida disponible.';
+        saltoMensaje = 'Pasó el corte de las 11:30 AM (hora Perú). Se mostrará la siguiente salida disponible.';
       } else {
-        const fStr = formatearFechaCorta(iter);
-        opciones.push({ label: `📅 Jueves ${fStr} (Despacho Normal - Gratis)`, val: `Jueves ${fStr}` });
+        const fStr = formatearFechaCortaUTC(iter);
+        opciones.push({ label: `Jueves ${fStr} (Despacho normal - Gratis)`, val: `Jueves ${fStr}` });
         contJueves++;
       }
     }
-    iter.setDate(iter.getDate() + 1);
+    iter.setUTCDate(iter.getUTCDate() + 1);
   }
 
-  const fHoyStr = formatearFechaCorta(ahora);
+  const fHoyStr = formatearFechaCortaUTC(peru.fechaBaseUTC);
   opciones.push({
-    label: `🚨 Envío de Emergencia — HOY ${fHoyStr} (+ S/ 8.00)`,
+    label: `Envío de emergencia — HOY ${fHoyStr} (+ S/ 8.00)`,
     val: `EMERGENCIA|HOY ${fHoyStr}`
   });
 
@@ -765,13 +881,14 @@ function generarFechasAgenciaConCorte() {
 function generarFechasLibresHuanuco() {
   const nombresDias = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
   const sel = document.getElementById('selFechaHuanuco');
+  const peru = obtenerAhoraPeru();
   let html = '';
-  const iter = new Date();
+  const iter = new Date(peru.fechaBaseUTC.getTime());
   for (let i = 0; i < 8; i++) {
-    const fStr = formatearFechaCorta(iter);
-    const nomD = i === 0 ? 'HOY mismo' : nombresDias[iter.getDay()];
-    html += `<option value="Huánuco ${nomD} ${fStr}">🛵 ${nomD} — ${fStr}</option>`;
-    iter.setDate(iter.getDate() + 1);
+    const fStr = formatearFechaCortaUTC(iter);
+    const nomD = i === 0 ? 'HOY mismo' : nombresDias[iter.getUTCDay()];
+    html += `<option value="Huánuco ${nomD} ${fStr}">${nomD} — ${fStr}</option>`;
+    iter.setUTCDate(iter.getUTCDate() + 1);
   }
   sel.innerHTML = html;
 }
@@ -809,11 +926,12 @@ function capturarUbicacionGPS() {
 // ============================================================================
 // GUARDADO EN BACKEND Y RESUMEN FINAL
 // ============================================================================
-async function guardarYMostrarResumen() {
+async function guardarYMostrarResumen(forzarShalomManual) {
   if (enviando) return;
-  const dni = document.getElementById('dni').value.replace(/\D/g, '').slice(0, 8);
+  const permitirManual = forzarShalomManual === true;
+  const dni = limpiarDniWeb(document.getElementById('dni').value);
   const cel = limpiarCelularWeb(document.getElementById('celular').value);
-  const nom = document.getElementById('nombre').value.trim();
+  const nom = document.getElementById('nombre').value.trim().replace(/\s+/g, ' ');
 
   let destinoFinal = '';
   let gpsFinal = '';
@@ -824,21 +942,50 @@ async function guardarYMostrarResumen() {
     destinoFinal = limpiarPrefijoEmpresaLocal(datosVerificados.destino);
     gpsFinal = datosVerificados.gpsUrl || '';
   } else if (modalidadActual === 'Shalom') {
-    if (!agenciaSeleccionadaObj) return mostrarAlerta('⚠️ Selecciona primero tu agencia Shalom.', 'error');
-    const tipoShl = document.getElementById('shlTipoServicio').value;
-    const suf = tipoShl === 'Terrestre' ? '' : ` - ${tipoShl.toUpperCase()}`;
-    const dirExtra = agenciaSeleccionadaObj.dirEx ? ` (${agenciaSeleccionadaObj.dirEx})` : '';
-    destinoFinal = `${agenciaSeleccionadaObj.dep} / ${agenciaSeleccionadaObj.prov} / ${agenciaSeleccionadaObj.dist} / ${agenciaSeleccionadaObj.sede}${suf}${dirExtra}`;
+    if (agenciaSeleccionadaObj) {
+      const tipoShl = document.getElementById('shlTipoServicio').value;
+      const suf = tipoShl === 'Terrestre' ? '' : ` - ${tipoShl.toUpperCase()}`;
+      const dirExtra = agenciaSeleccionadaObj.dirEx ? ` (${agenciaSeleccionadaObj.dirEx})` : '';
+      destinoFinal = `${agenciaSeleccionadaObj.dep} / ${agenciaSeleccionadaObj.prov} / ${agenciaSeleccionadaObj.dist} / ${agenciaSeleccionadaObj.sede}${suf}${dirExtra}`;
+    } else {
+      const textoBusqShalom = document.getElementById('inpBusqRapidaShalom').value.trim();
+      if (!textoBusqShalom) {
+        return mostrarAlerta('Selecciona una agencia Shalom.', 'error');
+      }
+      if (!permitirManual) {
+        mostrarAlertaConAcciones('No seleccionaste una agencia de la lista.', 'warn', [
+          {
+            texto: 'Elegir sede',
+            onClick: () => {
+              ocultarAlerta();
+              const inp = document.getElementById('inpBusqRapidaShalom');
+              inp.focus();
+              filtrarBusquedaRapidaShalom(inp.value);
+            }
+          },
+          {
+            texto: 'Continuar así',
+            primario: true,
+            onClick: () => {
+              ocultarAlerta();
+              guardarYMostrarResumen(true);
+            }
+          }
+        ]);
+        return;
+      }
+      destinoFinal = textoBusqShalom;
+    }
   } else if (modalidadActual === 'Olva Courier') {
     const ubi = document.getElementById('olvaUbigeo').value.trim();
     const dir = document.getElementById('olvaDireccion').value.trim();
-    if (!ubi || !dir) return mostrarAlerta('⚠️ Completa tu Ciudad/Distrito y Dirección exacta para Olva.', 'error');
+    if (!ubi || !dir) return mostrarAlerta('Completa ciudad, distrito y dirección para Olva.', 'error');
     destinoFinal = `${ubi} - ${dir}`;
   } else if (modalidadActual === 'Delivery Huánuco') {
     const dirH = document.getElementById('huanucoDireccion').value.trim();
     const refH = document.getElementById('huanucoReferencia').value.trim();
     if (!dirH && !gpsLinkCapturado) {
-      return mostrarAlerta('⚠️ Envía tu ubicación GPS o escribe tu dirección exacta en Huánuco.', 'error');
+      return mostrarAlerta('Comparte tu ubicación o ingresa tu dirección en Huánuco.', 'error');
     }
     destinoFinal = [dirH, refH ? `Ref: ${refH}` : ''].filter(Boolean).join(' | ') || 'Ubicación GPS adjunta';
     gpsFinal = gpsLinkCapturado;
@@ -859,7 +1006,7 @@ async function guardarYMostrarResumen() {
   enviando = true;
   const btn = document.getElementById('btnEnviar');
   btn.disabled = true;
-  btn.innerText = '⏳ Guardando tu solicitud...';
+  btn.innerText = 'Guardando...';
   ocultarAlerta();
 
   const payload = {
@@ -893,17 +1040,23 @@ async function guardarYMostrarResumen() {
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       });
-    } catch (e2) {}
+    } catch (e2) {
+      enviando = false;
+      btn.disabled = false;
+      btn.innerText = 'Agendar y ver resumen';
+      mostrarAlerta('Error de conexión. Intenta nuevamente.', 'error');
+      return;
+    }
   }
 
   document.getElementById('boxResumenFinal').innerHTML = `
-    <div class="resumen-row"><span>👤</span><div><b>Cliente:</b> ${escHTML(nom)}</div></div>
-    <div class="resumen-row"><span>🪪</span><div><b>DNI:</b> ${escHTML(dni)}</div></div>
-    <div class="resumen-row"><span>📱</span><div><b>Celular:</b> ${escHTML(cel)}</div></div>
-    <div class="resumen-row"><span>🚚</span><div><b>Modalidad:</b> ${escHTML(modalidadActual)}</div></div>
-    <div class="resumen-row"><span>📍</span><div><b>Destino:</b> ${escHTML(destinoFinal)}</div></div>
-    ${modalidadActual === 'Delivery Huánuco' && gpsFinal ? '<div class="resumen-row"><span>🗺️</span><div><b>GPS:</b> Ubicación adjunta</div></div>' : ''}
-    <div class="resumen-row"><span>📅</span><div><b>Fecha de Envío:</b> ${escHTML(diaFinal)}${esEmergencia ? ' (+ S/ 8.00 Emergencia)' : ''}</div></div>
+    <div class="resumen-row"><div><b>Cliente:</b> ${escHTML(nom)}</div></div>
+    <div class="resumen-row"><div><b>DNI:</b> ${escHTML(dni)}</div></div>
+    <div class="resumen-row"><div><b>Celular:</b> ${escHTML(cel)}</div></div>
+    <div class="resumen-row"><div><b>Modalidad:</b> ${escHTML(modalidadActual)}</div></div>
+    <div class="resumen-row"><div><b>Destino:</b> ${escHTML(destinoFinal)}</div></div>
+    ${modalidadActual === 'Delivery Huánuco' && gpsFinal ? '<div class="resumen-row"><div><b>GPS:</b> Ubicación adjunta</div></div>' : ''}
+    <div class="resumen-row"><div><b>Fecha de envío:</b> ${escHTML(diaFinal)}${esEmergencia ? ' (+ S/ 8.00 Emergencia)' : ''}</div></div>
   `;
 
   const lineas = [
@@ -928,7 +1081,7 @@ async function guardarYMostrarResumen() {
   }
 
   const numDestino = /^9\d{8}$/.test(wspTiendaBackend) ? wspTiendaBackend : cel;
-  const urlWsp = `https://wa.me/51${numDestino}?text=${encodeURIComponent(lineas.join('\n'))}`;
+  const urlWsp = `https://wa.me/51${encodeURIComponent(numDestino)}?text=${encodeURIComponent(lineas.join('\n'))}`;
 
   document.getElementById('btnEnviarWspFinal').href = urlWsp;
   document.getElementById('cardPrincipal').classList.add('hidden');
@@ -988,7 +1141,7 @@ function registrarEventos() {
   const inpDni = document.getElementById('dni');
   inpDni.addEventListener('input', () => {
     ocultarAlerta();
-    inpDni.value = inpDni.value.replace(/\D/g, '').slice(0, 8);
+    inpDni.value = limpiarDniWeb(inpDni.value);
   });
   inpDni.addEventListener('keydown', e => manejarEnterCampoBusqueda(e, 'dni'));
 
@@ -1014,7 +1167,11 @@ function registrarEventos() {
   document.getElementById('selModalidad').addEventListener('change', e => cambiarModalidadUI(e.target.value));
 
   // Shalom
-  document.getElementById('inpBusqRapidaShalom').addEventListener('input', e => filtrarBusquedaRapidaShalom(e.target.value));
+  document.getElementById('inpBusqRapidaShalom').addEventListener('input', e => {
+    ocultarAlerta();
+    if (agenciaSeleccionadaObj) seleccionarAgenciaObjeto(null);
+    filtrarBusquedaRapidaShalom(e.target.value);
+  });
   const boxResultados = document.getElementById('boxResultadosRapidos');
   boxResultados.addEventListener('click', e => {
     const item = e.target.closest('.search-item');
@@ -1040,7 +1197,7 @@ function registrarEventos() {
   // GPS y envío final
   document.getElementById('btnGps').addEventListener('click', capturarUbicacionGPS);
   document.getElementById('selFechaAgencia').addEventListener('change', ocultarAlerta);
-  document.getElementById('btnEnviar').addEventListener('click', guardarYMostrarResumen);
+  document.getElementById('btnEnviar').addEventListener('click', () => guardarYMostrarResumen(false));
 }
 
 // ============================================================================
