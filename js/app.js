@@ -286,7 +286,9 @@ function renderEstadoVerificadoPaso1() {
 
   document.getElementById('bannerGuiaPaso1').classList.add('hidden');
   document.getElementById('cardClienteVerificado').classList.remove('hidden');
-  document.getElementById('verifTitulo').innerText = `✅ ¡Hola, ${nombreOficialDetectado || nomVal || 'clienta'}!`;
+  document.getElementById('verifTitulo').innerText = tieneNom
+    ? `¡Hola, ${nomVal}!`
+    : '¡Hola! Por favor completa tu nombre para el recojo';
 
   document.getElementById('btnBuscarCel').classList.add('hidden');
   document.getElementById('btnBuscarDni').classList.add('hidden');
@@ -389,7 +391,7 @@ async function verificarDatosPaso1() {
       datosVerificados.celular = cel;
       datosVerificados.nombreRecojo = nom;
     }
-    prepararPaso2(`✅ Verificada: ${nombreOficialDetectado || nom}`);
+    prepararPaso2(`Clienta verificada: ${nom}`);
     return;
   }
 
@@ -421,7 +423,7 @@ async function verificarDatosPaso1() {
 
     if (data && data.encontrado) {
       aplicarDatosClienteEncontrado(data, cel, dni, true);
-      prepararPaso2(`✅ Verificada: ${nombreOficialDetectado || nom}`);
+      prepararPaso2(`Clienta verificada: ${nom}`);
     } else {
       intentosVerificacion++;
       if (intentosVerificacion === 1) {
