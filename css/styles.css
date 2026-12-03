@@ -1,42 +1,44 @@
 /* ==========================================================================
    Maison de Fiore — La Casa de Flor
-   Diseño Editorial Minimalista (Paleta Oficial: Negro, Dorado, Rosa y Blanco)
+   Diseño Editorial Minimalista (Paleta del Logo: Azul Noche, Rosa y Blanco)
    ========================================================================== */
 
 :root {
-  /* Paleta oficial Maison de Fiore */
-  --color-black: #141414;
-  --color-black-soft: #2a2a2a;
-  --color-text-secondary: #595550;
-  --color-text-muted: #8a837b;
+  /* Paleta oficial extraída de assets/logo.png */
+  --color-primary: #16132b;
+  --color-primary-hover: #241d40;
+  --color-text-secondary: #565169;
+  --color-text-muted: #857f96;
 
-  --color-gold: #c5a059;
-  --color-gold-dark: #a6823d;
-  --color-gold-border: #e8dcc4;
-  --color-gold-tint: #fbf8f1;
+  --color-accent: #d46a9e;
+  --color-accent-dark: #c85a92;
+  --color-rose-soft: #fdf2f7;
+  --color-rose-hover: #f9e4ee;
+  --color-rose-border: #efcadf;
 
-  --color-rose-soft: #f7eff1;
-  --color-rose-hover: #f1e3e7;
-  --color-rose-accent: #d9a7b0;
-  --color-rose-border: #e8d3d8;
-
+  --color-lavender-soft: #f8f5fa;
   --color-white: #ffffff;
-  --color-bg-page: #fcfbf9;
-  --color-bg-subtle: #faf8f5;
-  --color-border-input: #e2dcd3;
+  --color-bg-page: #f8f7fa;
+  --color-bg-subtle: #f9f8fb;
+  --color-border: #e5e2ec;
+  --color-border-subtle: #eceaf2;
+  --color-border-input: #dcd8e6;
 
-  /* Estados sobrios y refinados */
-  --state-ok-bg: #f8f7f3;
-  --state-ok-border: #d9cca8;
-  --state-ok-text: #141414;
+  /* Toque mínimo de dorado (solo divisor de cabecera) */
+  --color-gold-subtle: #c9a86a;
 
-  --state-warn-bg: #fbf7ef;
-  --state-warn-border: #dfc794;
-  --state-warn-text: #6e521b;
+  /* Estados limpios y armónicos */
+  --state-ok-bg: #f8f5fa;
+  --state-ok-border: #e5e2ec;
+  --state-ok-text: #16132b;
 
-  --state-err-bg: #fdf2f4;
-  --state-err-border: #e3b5be;
-  --state-err-text: #7c2233;
+  --state-warn-bg: #fdf2f7;
+  --state-warn-border: #eab9d4;
+  --state-warn-text: #7a2853;
+
+  --state-err-bg: #fef1f5;
+  --state-err-border: #e6a8bf;
+  --state-err-text: #8c1d4a;
 
   /* Tipografía editorial */
   --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
@@ -46,8 +48,8 @@
   --radius-card: 16px;
   --radius-md: 10px;
   --radius-sm: 8px;
-  --shadow-card: 0 14px 40px rgba(20, 20, 20, 0.045);
-  --shadow-float: 0 8px 24px rgba(20, 20, 20, 0.09);
+  --shadow-card: 0 14px 40px rgba(22, 19, 43, 0.055);
+  --shadow-float: 0 8px 24px rgba(22, 19, 43, 0.1);
 
   --transition: 0.2s ease;
 }
@@ -65,10 +67,10 @@ html {
 body {
   font-family: var(--font-sans);
   background-color: var(--color-bg-page);
-  background-image: radial-gradient(circle at top center, #fdf9fa 0%, var(--color-bg-page) 62%);
+  background-image: radial-gradient(circle at top center, #fdf2f7 0%, var(--color-bg-page) 56%);
   margin: 0;
   padding: 24px 14px 96px;
-  color: var(--color-black);
+  color: var(--color-primary);
   min-height: 100vh;
   line-height: 1.55;
   font-size: 14px;
@@ -99,7 +101,7 @@ textarea {
   background: var(--color-white);
   border-radius: var(--radius-card);
   padding: 32px 24px 28px;
-  border: 1px solid var(--color-gold-border);
+  border: 1px solid var(--color-border);
   box-shadow: var(--shadow-card);
 }
 
@@ -138,15 +140,15 @@ textarea {
   width: 58px;
   height: 58px;
   border-radius: 50%;
-  background: var(--color-white);
-  border: 1px solid var(--color-gold);
-  color: var(--color-black);
+  background: var(--color-primary);
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-serif);
   font-size: 20px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 1px;
 }
 
@@ -156,7 +158,7 @@ textarea {
   font-size: 26px;
   font-weight: 600;
   letter-spacing: 0.4px;
-  color: var(--color-black);
+  color: var(--color-primary);
   line-height: 1.2;
 }
 
@@ -165,14 +167,14 @@ textarea {
   font-size: 10.5px;
   font-weight: 500;
   letter-spacing: 2px;
-  color: var(--color-gold-dark);
+  color: var(--color-accent-dark);
   text-transform: uppercase;
 }
 
 .header-divider {
-  width: 44px;
+  width: 42px;
   height: 1px;
-  background: var(--color-gold);
+  background: var(--color-gold-subtle);
   margin: 16px auto 0;
 }
 
@@ -181,9 +183,9 @@ textarea {
    ========================================================================== */
 
 .banner-corte {
-  background: var(--color-gold-tint);
-  border: 1px solid var(--color-gold-border);
-  border-left: 2.5px solid var(--color-gold);
+  background: var(--color-lavender-soft);
+  border: 1px solid var(--color-border);
+  border-left: 2.5px solid var(--color-accent);
   color: var(--color-text-secondary);
   padding: 10px 13px;
   border-radius: var(--radius-sm);
@@ -193,7 +195,7 @@ textarea {
 }
 
 .banner-corte strong {
-  color: var(--color-black);
+  color: var(--color-primary);
   font-weight: 600;
 }
 
@@ -202,7 +204,7 @@ textarea {
   gap: 10px;
   margin-bottom: 22px;
   padding-bottom: 14px;
-  border-bottom: 1px solid #f0eae0;
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .step-pill {
@@ -215,14 +217,14 @@ textarea {
   letter-spacing: 0.3px;
   background: transparent;
   color: var(--color-text-muted);
-  border: 1px solid #ece7df;
+  border: 1px solid var(--color-border);
   transition: background var(--transition), color var(--transition), border-color var(--transition);
 }
 
 .step-pill.activo {
   background: var(--color-rose-soft);
-  color: var(--color-black);
-  border-color: var(--color-rose-accent);
+  color: var(--color-primary);
+  border-color: var(--color-accent);
   font-weight: 600;
 }
 
@@ -256,7 +258,7 @@ label {
   font-size: 12px;
   letter-spacing: 0.25px;
   margin: 0 0 7px;
-  color: var(--color-black);
+  color: var(--color-primary);
 }
 
 .label-compact {
@@ -271,7 +273,7 @@ select {
   border: 1px solid var(--color-border-input);
   border-radius: var(--radius-sm);
   font-size: 14px;
-  color: var(--color-black);
+  color: var(--color-primary);
   background: var(--color-white);
   outline: none;
   font-family: var(--font-sans);
@@ -284,8 +286,8 @@ select {
 
 input:focus,
 select:focus {
-  border-color: var(--color-gold);
-  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.16);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(212, 106, 158, 0.16);
 }
 
 select:disabled,
@@ -306,13 +308,13 @@ input:disabled {
   min-width: 0;
 }
 
-/* Botón secundario "Buscar" — Rosa suave oficial */
+/* Botón secundario "Buscar" — Rosa suave del logo */
 .btn-buscar-inline {
   flex-shrink: 0;
   padding: 0 18px;
   min-height: 45px;
   background: var(--color-rose-soft);
-  color: var(--color-black);
+  color: var(--color-primary);
   border: 1px solid var(--color-rose-border);
   border-radius: var(--radius-sm);
   font-family: var(--font-sans);
@@ -326,7 +328,7 @@ input:disabled {
 
 .btn-buscar-inline:hover {
   background: var(--color-rose-hover);
-  border-color: var(--color-rose-accent);
+  border-color: var(--color-accent);
 }
 
 .btn-buscar-inline:disabled {
@@ -337,11 +339,11 @@ input:disabled {
 .campo-faltante-tag {
   display: inline-block;
   margin-left: 6px;
-  padding: 1px 7px;
+  padding: 1px 8px;
   border-radius: 999px;
   background: var(--color-rose-soft);
   border: 1px solid var(--color-rose-border);
-  color: var(--color-black);
+  color: var(--color-accent-dark);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.2px;
@@ -353,7 +355,7 @@ input:disabled {
 
 .verified-card {
   background: var(--state-ok-bg);
-  border: 1px solid var(--color-gold-border);
+  border: 1px solid var(--state-ok-border);
   border-radius: var(--radius-md);
   padding: 15px 16px;
   margin-bottom: 18px;
@@ -368,24 +370,24 @@ input:disabled {
   gap: 8px;
   padding-bottom: 10px;
   margin-bottom: 10px;
-  border-bottom: 1px solid var(--color-gold-border);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .verified-title {
   font-family: var(--font-serif);
   font-weight: 600;
   font-size: 15px;
-  color: var(--color-black);
+  color: var(--color-primary);
 }
 
 .verified-badge {
   background: var(--color-rose-soft);
   border: 1px solid var(--color-rose-border);
-  color: var(--color-black);
+  color: var(--color-accent-dark);
   padding: 2px 9px;
   border-radius: 999px;
   font-size: 10.5px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .verified-rows {
@@ -408,7 +410,7 @@ input:disabled {
 }
 
 .verified-row b {
-  color: var(--color-black);
+  color: var(--color-primary);
   font-weight: 600;
   text-align: right;
   word-break: break-word;
@@ -425,14 +427,14 @@ input:disabled {
   align-items: center;
   margin-top: 12px;
   padding-top: 10px;
-  border-top: 1px solid var(--color-gold-border);
+  border-top: 1px solid var(--color-border);
   gap: 8px;
   flex-wrap: wrap;
 }
 
 .btn-mini-edit {
   background: var(--color-rose-soft);
-  color: var(--color-black);
+  color: var(--color-primary);
   border: 1px solid var(--color-rose-border);
   border-radius: 6px;
   padding: 6px 12px;
@@ -445,7 +447,7 @@ input:disabled {
 
 .btn-mini-edit:hover {
   background: var(--color-rose-hover);
-  border-color: var(--color-rose-accent);
+  border-color: var(--color-accent);
 }
 
 .btn-mini-reset {
@@ -463,13 +465,13 @@ input:disabled {
 }
 
 .btn-mini-reset:hover {
-  color: var(--color-black);
+  color: var(--color-primary);
 }
 
 .user-bar {
-  background: var(--color-bg-subtle);
-  border: 1px solid var(--color-gold-border);
-  color: var(--color-black);
+  background: var(--color-lavender-soft);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary);
   padding: 10px 13px;
   border-radius: var(--radius-sm);
   font-size: 12.5px;
@@ -484,7 +486,7 @@ input:disabled {
 .btn-link-inline {
   background: transparent;
   border: none;
-  color: var(--color-gold-dark);
+  color: var(--color-accent-dark);
   font-family: var(--font-sans);
   font-weight: 600;
   cursor: pointer;
@@ -497,17 +499,17 @@ input:disabled {
 }
 
 .btn-link-inline:hover {
-  color: var(--color-black);
+  color: var(--color-primary);
 }
 
 .saved-addr-card {
   background: var(--state-ok-bg);
-  border: 1px solid var(--color-gold-border);
+  border: 1px solid var(--state-ok-border);
   border-radius: var(--radius-md);
   padding: 15px 16px;
   margin-top: 4px;
   font-size: 12.5px;
-  color: var(--color-black);
+  color: var(--color-primary);
   line-height: 1.55;
 }
 
@@ -521,18 +523,18 @@ input:disabled {
 
 .saved-addr-title {
   font-family: var(--font-serif);
-  color: var(--color-black);
+  color: var(--color-primary);
   font-size: 14.5px;
   font-weight: 600;
 }
 
 .saved-addr-detail {
   font-size: 13px;
-  color: var(--color-black);
+  color: var(--color-primary);
 }
 
 .saved-addr-gps {
-  color: var(--color-gold-dark);
+  color: var(--color-accent-dark);
   font-weight: 500;
 }
 
@@ -553,7 +555,7 @@ input:disabled {
 
 .shalom-box {
   background: var(--color-bg-subtle);
-  border: 1px solid #ede6da;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 16px 14px 4px;
   margin-top: 8px;
@@ -576,14 +578,14 @@ input:disabled {
   content: '';
   flex: 1;
   height: 1px;
-  background: var(--color-gold-border);
+  background: var(--color-border);
 }
 
 .search-results {
   margin-top: 6px;
   max-height: 220px;
   overflow-y: auto;
-  border: 1px solid var(--color-gold-border);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   background: var(--color-white);
 }
@@ -597,7 +599,7 @@ input:disabled {
 
 .search-item {
   padding: 10px 12px;
-  border-bottom: 1px solid #f2ede5;
+  border-bottom: 1px solid var(--color-border-subtle);
   cursor: pointer;
   transition: background var(--transition);
 }
@@ -613,7 +615,7 @@ input:disabled {
 .search-item-title {
   font-size: 12px;
   font-weight: 600;
-  color: var(--color-black);
+  color: var(--color-primary);
 }
 
 .search-item-addr {
@@ -629,25 +631,25 @@ input:disabled {
   font-weight: 500;
   padding: 2px 8px;
   border-radius: 999px;
-  background: var(--color-gold-tint);
-  border: 1px solid var(--color-gold-border);
-  color: var(--color-black);
+  background: var(--color-lavender-soft);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary);
 }
 
 .search-item-badge.warn {
   background: var(--color-rose-soft);
   border-color: var(--color-rose-border);
-  color: var(--color-black);
+  color: var(--color-accent-dark);
 }
 
 .selected-agency-card {
   margin: 4px 0 14px;
   background: var(--color-white);
-  border: 1px solid var(--color-gold);
+  border: 1px solid var(--color-accent);
   border-radius: var(--radius-sm);
   padding: 11px 13px;
   font-size: 12px;
-  color: var(--color-black);
+  color: var(--color-primary);
   line-height: 1.55;
 }
 
@@ -665,7 +667,7 @@ input:disabled {
 .banner-salto {
   background: var(--color-rose-soft);
   border: 1px solid var(--color-rose-border);
-  color: var(--color-black);
+  color: var(--color-primary);
   padding: 9px 12px;
   border-radius: var(--radius-sm);
   font-size: 12px;
@@ -680,9 +682,9 @@ input:disabled {
   border-radius: var(--radius-sm);
   font-size: 12px;
   line-height: 1.5;
-  background: var(--color-gold-tint);
+  background: var(--color-lavender-soft);
   color: var(--color-text-secondary);
-  border: 1px solid var(--color-gold-border);
+  border: 1px solid var(--color-border);
 }
 
 .btn-gps {
@@ -690,7 +692,7 @@ input:disabled {
   min-height: 45px;
   padding: 11px 14px;
   background: var(--color-rose-soft);
-  color: var(--color-black);
+  color: var(--color-primary);
   border: 1px solid var(--color-rose-border);
   border-radius: var(--radius-sm);
   font-family: var(--font-sans);
@@ -702,13 +704,13 @@ input:disabled {
 
 .btn-gps:hover {
   background: var(--color-rose-hover);
-  border-color: var(--color-rose-accent);
+  border-color: var(--color-accent);
 }
 
 .btn-gps.capturado {
-  background: var(--color-gold-tint);
-  border-color: var(--color-gold);
-  color: var(--color-black);
+  background: var(--color-lavender-soft);
+  border-color: var(--color-accent);
+  color: var(--color-primary);
   font-weight: 600;
 }
 
@@ -720,7 +722,7 @@ input:disabled {
 .map-frame {
   width: 100%;
   height: 165px;
-  border: 1px solid var(--color-gold-border);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   margin-top: 10px;
   display: none;
@@ -731,16 +733,16 @@ input:disabled {
 }
 
 /* ==========================================================================
-   Botón Principal (Negro + Borde/Hover Dorado) y Alertas
+   Botón Principal (Azul Noche / Ciruela del Logo) y Alertas
    ========================================================================== */
 
 .btn-primary {
   width: 100%;
   min-height: 48px;
   padding: 14px 18px;
-  background: var(--color-black);
+  background: var(--color-primary);
   color: var(--color-white);
-  border: 1px solid var(--color-black);
+  border: 1px solid var(--color-primary);
   border-radius: var(--radius-sm);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -753,9 +755,9 @@ input:disabled {
 }
 
 .btn-primary:hover {
-  background: var(--color-black-soft);
-  border-color: var(--color-gold);
-  box-shadow: 0 6px 18px rgba(197, 160, 89, 0.22);
+  background: var(--color-primary-hover);
+  border-color: var(--color-accent);
+  box-shadow: 0 6px 18px rgba(212, 106, 158, 0.22);
 }
 
 .btn-primary:active {
@@ -763,8 +765,8 @@ input:disabled {
 }
 
 .btn-primary:disabled {
-  background: #9c9790;
-  border-color: #9c9790;
+  background: #9f9aad;
+  border-color: #9f9aad;
   cursor: not-allowed;
   box-shadow: none;
 }
@@ -799,7 +801,7 @@ input:disabled {
 .alerta--success {
   background: var(--state-ok-bg);
   color: var(--state-ok-text);
-  border: 1px solid var(--color-gold);
+  border: 1px solid var(--color-accent);
 }
 
 .alerta-msg {
@@ -828,24 +830,24 @@ input:disabled {
 
 .btn-alerta-sec {
   background: var(--color-white);
-  color: var(--color-black);
-  border: 1px solid var(--color-gold-border);
+  color: var(--color-primary);
+  border: 1px solid var(--color-rose-border);
 }
 
 .btn-alerta-sec:hover {
   background: var(--color-rose-soft);
-  border-color: var(--color-rose-accent);
+  border-color: var(--color-accent);
 }
 
 .btn-alerta-pri {
-  background: var(--color-black);
+  background: var(--color-primary);
   color: var(--color-white);
-  border: 1px solid var(--color-black);
+  border: 1px solid var(--color-primary);
 }
 
 .btn-alerta-pri:hover {
-  background: var(--color-black-soft);
-  border-color: var(--color-gold);
+  background: var(--color-primary-hover);
+  border-color: var(--color-accent);
 }
 
 /* ==========================================================================
@@ -856,9 +858,9 @@ input:disabled {
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  background: var(--color-gold-tint);
-  border: 1px solid var(--color-gold);
-  color: var(--color-gold-dark);
+  background: var(--color-rose-soft);
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent-dark);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -875,7 +877,7 @@ input:disabled {
   font-family: var(--font-serif);
   font-size: 24px;
   font-weight: 600;
-  color: var(--color-black);
+  color: var(--color-primary);
 }
 
 .final-subtitle {
@@ -887,20 +889,20 @@ input:disabled {
 .resumen-box {
   text-align: left;
   background: var(--color-bg-subtle);
-  border: 1px solid var(--color-gold-border);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 15px 16px;
   margin: 20px 0;
   font-size: 13px;
   line-height: 1.65;
-  color: var(--color-black);
+  color: var(--color-primary);
 }
 
 .resumen-row {
   display: flex;
   gap: 8px;
   padding: 6px 0;
-  border-bottom: 1px solid #ede6da;
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .resumen-row:last-child {
@@ -912,9 +914,9 @@ input:disabled {
   width: 100%;
   min-height: 48px;
   padding: 14px 18px;
-  background: var(--color-black);
+  background: var(--color-primary);
   color: var(--color-white);
-  border: 1px solid var(--color-gold);
+  border: 1px solid var(--color-primary);
   text-decoration: none;
   border-radius: var(--radius-sm);
   font-family: var(--font-sans);
@@ -923,12 +925,13 @@ input:disabled {
   letter-spacing: 0.7px;
   text-transform: uppercase;
   text-align: center;
-  transition: background var(--transition), box-shadow var(--transition);
+  transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 
 .btn-wsp:hover {
-  background: var(--color-black-soft);
-  box-shadow: 0 6px 18px rgba(197, 160, 89, 0.24);
+  background: var(--color-primary-hover);
+  border-color: var(--color-accent);
+  box-shadow: 0 6px 18px rgba(212, 106, 158, 0.24);
 }
 
 .final-footnote {
@@ -938,7 +941,7 @@ input:disabled {
 }
 
 /* ==========================================================================
-   Botón Flotante de Soporte WhatsApp (Integrado a la Paleta Oficial)
+   Botón Flotante de Soporte WhatsApp (Paleta del Logo)
    ========================================================================== */
 
 .btn-soporte-wsp {
@@ -952,21 +955,21 @@ input:disabled {
   padding: 10px 16px;
   border-radius: 999px;
   background: var(--color-white);
-  color: var(--color-black);
+  color: var(--color-primary);
   text-decoration: none;
   font-family: var(--font-sans);
   font-weight: 500;
   font-size: 12.5px;
   letter-spacing: 0.2px;
-  border: 1px solid var(--color-gold);
+  border: 1px solid var(--color-rose-border);
   box-shadow: var(--shadow-float);
   transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
 }
 
 .btn-soporte-wsp:hover {
-  background: var(--color-black);
+  background: var(--color-primary);
   color: var(--color-white);
-  border-color: var(--color-gold);
+  border-color: var(--color-accent);
   transform: translateY(-2px);
 }
 
@@ -978,12 +981,12 @@ input:disabled {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
-  fill: var(--color-gold);
+  fill: var(--color-accent-dark);
   transition: fill var(--transition);
 }
 
 .btn-soporte-wsp:hover .btn-soporte-wsp__icon {
-  fill: var(--color-gold);
+  fill: var(--color-accent);
 }
 
 /* ==========================================================================
@@ -996,7 +999,7 @@ input:disabled {
 
 button:focus-visible,
 a:focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
