@@ -38,6 +38,11 @@
         <strong>Hora de corte · 11:30 AM</strong> — Despachos de agencia los lunes y jueves. Los registros posteriores pasan a la siguiente salida.
       </aside>
 
+      <div id="barraSesionRecordada" class="sesion-bar hidden" role="status" aria-live="polite">
+        <span id="txtSesionRecordada" class="sesion-bar__text"></span>
+        <button type="button" id="btnCambiarSesion" class="sesion-bar__btn">Cambiar datos</button>
+      </div>
+
       <div class="steps-bar" role="tablist" aria-label="Progreso del formulario">
         <div id="pill-paso1" class="step-pill activo" role="tab" aria-selected="true">1. Tus datos</div>
         <div id="pill-paso2" class="step-pill" role="tab" aria-selected="false">2. Destino y fecha</div>

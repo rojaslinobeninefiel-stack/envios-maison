@@ -24,9 +24,6 @@
   --color-border-subtle: #eceaf2;
   --color-border-input: #dcd8e6;
 
-  /* Toque mínimo de dorado (solo divisor de cabecera) */
-  --color-gold-subtle: #c9a86a;
-
   /* Estados limpios y armónicos */
   --state-ok-bg: #f8f5fa;
   --state-ok-border: #e5e2ec;
@@ -173,9 +170,56 @@ textarea {
 
 .header-divider {
   width: 42px;
-  height: 1px;
-  background: var(--color-gold-subtle);
+  height: 1.5px;
+  background: var(--color-accent);
   margin: 16px auto 0;
+  border-radius: 999px;
+}
+
+/* ==========================================================================
+   Barra Discreta de Sesión Recordada
+   ========================================================================== */
+
+.sesion-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--color-rose-soft);
+  border: 1px solid var(--color-rose-border);
+  border-left: 2.5px solid var(--color-accent);
+  color: var(--color-primary);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  line-height: 1.45;
+  margin-bottom: 16px;
+}
+
+.sesion-bar__text {
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.sesion-bar__btn {
+  flex-shrink: 0;
+  background: var(--color-white);
+  color: var(--color-primary);
+  border: 1px solid var(--color-rose-border);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.sesion-bar__btn:hover {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border-color: var(--color-primary);
 }
 
 /* ==========================================================================
