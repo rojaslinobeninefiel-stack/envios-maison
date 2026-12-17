@@ -9,17 +9,70 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="./css/styles.css">
-  <script src="./js/app.js" defer></script>
+  <link rel="stylesheet" href="./css/styles.css?v=20261217">
+  <link rel="stylesheet" href="./css/temas.css?v=20261217">
+  <script src="./js/temas.js?v=20261217" defer></script>
+  <script src="./js/app.js?v=20261217" defer></script>
 </head>
 <body>
+  <!-- EFECTOS AMBIENTALES (NIEVE / DESTELLOS CSS PURO) -->
+  <div id="temaEfectos" class="tema-efectos" aria-hidden="true"></div>
+
   <main class="page-wrapper">
+    <!-- CONTADOR REGRESIVO 2027 (SOLO EN MODO AÑO NUEVO) -->
+    <section id="temaCountdown" class="tema-countdown" aria-label="Cuenta regresiva hacia el Año Nuevo 2027">
+      <div class="tema-countdown__eyebrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+          <path d="M19 3v3M20.5 4.5h-3M5 18v2M6 19H4"/>
+        </svg>
+        <span>Cuenta regresiva 2027 · Maison de Fiore</span>
+      </div>
+      <div class="tema-countdown__grid" role="timer" aria-live="off">
+        <div class="tema-countdown__unit">
+          <span id="cdDias" class="tema-countdown__num">00</span>
+          <span class="tema-countdown__lbl">días</span>
+        </div>
+        <span class="tema-countdown__sep" aria-hidden="true">:</span>
+        <div class="tema-countdown__unit">
+          <span id="cdHoras" class="tema-countdown__num">00</span>
+          <span class="tema-countdown__lbl">hrs</span>
+        </div>
+        <span class="tema-countdown__sep" aria-hidden="true">:</span>
+        <div class="tema-countdown__unit">
+          <span id="cdMin" class="tema-countdown__num">00</span>
+          <span class="tema-countdown__lbl">min</span>
+        </div>
+        <span class="tema-countdown__sep" aria-hidden="true">:</span>
+        <div class="tema-countdown__unit">
+          <span id="cdSeg" class="tema-countdown__num">00</span>
+          <span class="tema-countdown__lbl">seg</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNER DE CELEBRACIÓN 2027 (SOLO 1-2 ENE 2027) -->
+    <div class="tema-banner-top tema-banner-top--celebracion" role="status">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+      </svg>
+      <span>¡Feliz Año Nuevo 2027! · Gracias por tu preferencia</span>
+    </div>
+
     <!-- FORMULARIO PRINCIPAL -->
     <section class="card" id="cardPrincipal" aria-label="Formulario de registro de envío">
       <header class="header-box">
+        <div class="tema-ribbon tema-ribbon--navidad" aria-label="Saludo navideño">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <line x1="12" y1="2" x2="12" y2="22"/>
+            <path d="M20 16l-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4"/>
+          </svg>
+          <span>¡Feliz Navidad! · Maison de Fiore</span>
+        </div>
         <div class="brand-logo-wrap">
           <img
             id="brandLogo"
@@ -298,5 +351,95 @@
     </svg>
     <span>¿Necesitas ayuda?</span>
   </a>
+
+  <!-- LOADER TEMÁTICO EN SVG + CSS PURO -->
+  <div id="temaLoader" class="tema-loader hidden" role="status" aria-live="polite" aria-busy="true">
+    <div class="tema-loader__box">
+      <div class="tema-loader__stage" aria-hidden="true">
+        <!-- Modo Normal: Spinner minimalista original -->
+        <div class="loader-svg-normal">
+          <div class="loader-spinner-normal"></div>
+        </div>
+
+        <!-- Modo Navidad: Silueta dorada/blanca de Papá Noel en trineo + renos -->
+        <svg class="loader-svg-navidad" viewBox="0 0 240 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Estela de estrellitas / nieve -->
+          <path class="sleigh-star sleigh-star--1" d="M18 39l1.8-4.2L24 33l-4.2-1.8L18 27l-1.8 4.2L12 33l4.2 1.8L18 39z" fill="#E8CA82"/>
+          <circle class="sleigh-star sleigh-star--2" cx="34" cy="24" r="2.1" fill="#FFF8E7"/>
+          <circle class="sleigh-star sleigh-star--3" cx="28" cy="45" r="1.6" fill="#E8CA82"/>
+          <path d="M22 46 Q 68 54 118 46 T 222 42" stroke="rgba(232,202,130,0.32)" stroke-width="1.2" stroke-dasharray="3 5" stroke-linecap="round"/>
+
+          <g class="sleigh-group">
+            <!-- Riendas doradas -->
+            <path d="M98 33 Q 124 38 148 30 M100 35 Q 145 41 190 28" stroke="#E8CA82" stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
+
+            <!-- Trineo elegante + saco + silueta de Papá Noel -->
+            <path d="M46 47 C54 51, 92 51, 106 46 C111 44, 114 40, 112 37" stroke="#E8CA82" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M56 47 L58 42 M92 48 L95 42" stroke="#E8CA82" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M50 32 C50 40, 56 43, 66 43 L96 43 C102 43, 106 39, 107 34 L94 34 C91 37, 85 38, 78 37 L61 32 Z" fill="#E8CA82"/>
+            <!-- Saco de regalos -->
+            <path d="M56 32 C54 24, 62 20, 69 24 C73 26, 73 32, 70 35 Z" fill="#FFF8E7" opacity="0.92"/>
+            <!-- Papá Noel con gorro -->
+            <circle cx="84" cy="22" r="4.2" fill="#FFF8E7"/>
+            <path d="M80 20 C81 14, 88 13, 91 17 L88 19" fill="#E8CA82"/>
+            <circle cx="91.5" cy="17.5" r="1.4" fill="#FFF8E7"/>
+            <path d="M76 35 C77 27, 88 26, 93 34 Z" fill="#FFF8E7"/>
+
+            <!-- Reno 1 (trasero) -->
+            <g transform="translate(136, 17)">
+              <path d="M6 19 C9 14, 19 13, 25 16 L29 10 C30 9, 32 9, 33 11 L30 14 L27 21 L29 30 L26 30 L23 22 L12 22 L8 30 L5 29 L8 22 L4 26 L2 24 Z" fill="#FFF8E7"/>
+              <path d="M29 9 L31 4 M31 6 L34 5 M28 9 L26 5" stroke="#E8CA82" stroke-width="1.3" stroke-linecap="round"/>
+            </g>
+
+            <!-- Reno 2 (líder) -->
+            <g transform="translate(178, 12)">
+              <path d="M6 19 C9 14, 19 13, 25 16 L29 10 C30 9, 32 9, 33 11 L30 14 L27 21 L29 30 L26 30 L23 22 L12 22 L8 30 L5 29 L8 22 L4 26 L2 24 Z" fill="#E8CA82"/>
+              <path d="M29 9 L31 4 M31 6 L34 5 M28 9 L26 5" stroke="#FFF8E7" stroke-width="1.3" stroke-linecap="round"/>
+              <circle cx="33.5" cy="11.2" r="1.5" fill="#FFF8E7"/>
+            </g>
+          </g>
+        </svg>
+
+        <!-- Modo Año Nuevo / Celebración: Destellos dorados y fuegos artificiales -->
+        <svg class="loader-svg-anonuevo" viewBox="0 0 140 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g class="fw-burst fw-burst--1" stroke="#E8CA82" stroke-width="1.6" stroke-linecap="round">
+            <line x1="70" y1="10" x2="70" y2="20"/>
+            <line x1="70" y1="48" x2="70" y2="58"/>
+            <line x1="46" y1="34" x2="56" y2="34"/>
+            <line x1="84" y1="34" x2="94" y2="34"/>
+            <line x1="53" y1="17" x2="60" y2="24"/>
+            <line x1="80" y1="44" x2="87" y2="51"/>
+            <line x1="87" y1="17" x2="80" y2="24"/>
+            <line x1="60" y1="44" x2="53" y2="51"/>
+            <circle cx="70" cy="34" r="3" fill="#FFF8E7" stroke="none"/>
+          </g>
+          <g class="fw-burst fw-burst--2" stroke="#FFF4D6" stroke-width="1.3" stroke-linecap="round">
+            <line x1="28" y1="14" x2="28" y2="21"/>
+            <line x1="28" y1="35" x2="28" y2="42"/>
+            <line x1="14" y1="28" x2="21" y2="28"/>
+            <line x1="35" y1="28" x2="42" y2="28"/>
+            <line x1="18" y1="18" x2="23" y2="23"/>
+            <line x1="33" y1="33" x2="38" y2="38"/>
+            <line x1="38" y1="18" x2="33" y2="23"/>
+            <line x1="23" y1="33" x2="18" y2="38"/>
+            <circle cx="28" cy="28" r="2" fill="#E8CA82" stroke="none"/>
+          </g>
+          <g class="fw-burst fw-burst--3" stroke="#E8CA82" stroke-width="1.3" stroke-linecap="round">
+            <line x1="112" y1="22" x2="112" y2="29"/>
+            <line x1="112" y1="43" x2="112" y2="50"/>
+            <line x1="98" y1="36" x2="105" y2="36"/>
+            <line x1="119" y1="36" x2="126" y2="36"/>
+            <line x1="102" y1="26" x2="107" y2="31"/>
+            <line x1="117" y1="41" x2="122" y2="46"/>
+            <line x1="122" y1="26" x2="117" y2="31"/>
+            <line x1="107" y1="41" x2="102" y2="46"/>
+            <circle cx="112" cy="36" r="2" fill="#FFF8E7" stroke="none"/>
+          </g>
+        </svg>
+      </div>
+      <p id="temaLoaderMsg" class="tema-loader__msg">Cargando...</p>
+      <p class="tema-loader__sub">Maison de Fiore</p>
+    </div>
+  </div>
 </body>
 </html>

@@ -273,6 +273,7 @@ async function buscarClientaPorDato(campo) {
   if (campo === 'celular') btnCel.innerText = 'Buscando...';
   else btnDni.innerText = 'Buscando...';
   ocultarAlerta();
+  if (window.MdfTemas) window.MdfTemas.mostrarLoader('buscar');
 
   try {
     const qs = new URLSearchParams({
@@ -307,6 +308,8 @@ async function buscarClientaPorDato(campo) {
     btnCel.innerText = 'Buscar';
     btnDni.innerText = 'Buscar';
     mostrarAlerta('Sin conexión en este momento. Completa tus datos y continúa.', 'warn');
+  } finally {
+    if (window.MdfTemas) window.MdfTemas.ocultarLoader();
   }
 }
 
@@ -505,6 +508,7 @@ async function verificarDatosPaso1() {
   btn.disabled = true;
   btn.innerText = 'Verificando...';
   ocultarAlerta();
+  if (window.MdfTemas) window.MdfTemas.mostrarLoader('verificar');
 
   try {
     const qs = new URLSearchParams({
@@ -583,6 +587,8 @@ async function verificarDatosPaso1() {
       datosVerificados = null;
       prepararPaso2(`Clienta: ${nom}`);
     }
+  } finally {
+    if (window.MdfTemas) window.MdfTemas.ocultarLoader();
   }
 }
 
@@ -1021,6 +1027,7 @@ async function guardarYMostrarResumen(forzarShalomManual) {
   btn.disabled = true;
   btn.innerText = 'Guardando...';
   ocultarAlerta();
+  if (window.MdfTemas) window.MdfTemas.mostrarLoader('enviar');
 
   const payload = {
     accion: 'guardar_envio',
@@ -1060,6 +1067,8 @@ async function guardarYMostrarResumen(forzarShalomManual) {
       mostrarAlerta('Error de conexión. Intenta nuevamente.', 'error');
       return;
     }
+  } finally {
+    if (window.MdfTemas) window.MdfTemas.ocultarLoader();
   }
 
   guardarSesionCliente({
