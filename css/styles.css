@@ -962,6 +962,24 @@ input:disabled {
   color: var(--color-accent-dark);
 }
 
+.terminos-texto {
+  display: inline;
+}
+
+.terminos-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--color-rose-soft);
+  border: 1px solid var(--color-rose-border);
+  color: var(--color-accent-dark);
+  font-size: 10.5px;
+  font-weight: 600;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
 .terminos-modal {
   position: fixed;
   inset: 0;
@@ -984,18 +1002,20 @@ input:disabled {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 440px;
-  max-height: 85vh;
-  overflow-y: auto;
+  max-width: 450px;
+  max-height: 84vh;
+  display: flex;
+  flex-direction: column;
   background: var(--color-white);
   color: var(--color-primary);
   border: 1px solid var(--color-border);
   border-radius: 16px;
-  padding: 22px 20px 18px;
+  padding: 20px 20px 16px;
   box-shadow: 0 22px 50px rgba(15, 13, 30, 0.28);
 }
 
 .terminos-modal__header {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1027,14 +1047,49 @@ input:disabled {
 }
 
 .terminos-modal__content {
-  padding: 12px 0 6px;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 4px 6px 0;
   font-size: 12.5px;
-  line-height: 1.6;
+  line-height: 1.58;
   color: var(--color-text-secondary);
 }
 
-.terminos-modal__content p {
-  margin: 0 0 10px;
+.terminos-sec {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.terminos-sec:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.terminos-sec h4 {
+  margin: 0 0 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.terminos-sec p {
+  margin: 0;
+}
+
+.terminos-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.terminos-list li {
+  margin-bottom: 5px;
+}
+
+.terminos-list li:last-child {
+  margin-bottom: 0;
 }
 
 .terminos-modal__content strong {
@@ -1042,11 +1097,14 @@ input:disabled {
 }
 
 .terminos-modal__footer {
-  margin-top: 8px;
+  flex-shrink: 0;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border-subtle);
 }
 
 .terminos-modal__btn {
-  margin-top: 4px;
+  margin-top: 0;
 }
 
 /* ==========================================================================
