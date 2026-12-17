@@ -76,19 +76,17 @@ function esModoCE() {
 }
 
 function detectarSiEsCE(docStr) {
-  const clean = String(docStr || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
-  return clean.length >= 9 && clean.length <= 12;
+  const clean = String(docStr || '').replace(/\D/g, '');
+  return clean.length === 9;
 }
 
 function limpiarDocumentoWeb(val, esCE) {
-  if (esCE) {
-    return String(val || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
-  }
-  return limpiarDniWeb(val);
+  const maxLen = esCE ? 9 : 8;
+  return String(val || '').replace(/\D/g, '').slice(0, maxLen);
 }
 
 function esDocumentoValido(val, esCE) {
-  if (esCE) return /^[A-Z0-9]{9,12}$/.test(val);
+  if (esCE) return /^\d{9}$/.test(val);
   return /^\d{8}$/.test(val);
 }
 
@@ -100,8 +98,10 @@ function actualizarModoDocumentoUI(esCE) {
   if (lbl) lbl.textContent = esCE ? 'Carnet de Extranjería (CE)' : 'DNI';
   if (inp) {
     inp.placeholder = esCE ? 'Número de Carnet de Extranjería' : 'Número de DNI';
-    inp.type = esCE ? 'text' : 'tel';
-    inp.inputMode = esCE ? 'text' : 'numeric';
+    inp.type = 'tel';
+    inp.inputMode = 'numeric';
+    inp.setAttribute('pattern', '[0-9]*');
+    inp.setAttribute('maxlength', esCE ? '9' : '8');
     inp.value = limpiarDocumentoWeb(inp.value, esCE);
   }
 }
@@ -317,7 +317,7 @@ async function buscarClientaPorDato(campo) {
   }
   if (campo === 'dni' && !esDocumentoValido(dniInp, esCE)) {
     return mostrarAlerta(
-      esCE ? 'Ingresa un CE válido (9 a 12 caracteres).' : 'Ingresa un DNI válido de 8 dígitos.',
+      esCE ? 'El Carnet de Extranjería debe tener 9 dígitos numéricos.' : 'Ingresa un DNI válido de 8 dígitos.',
       'error'
     );
   }
@@ -567,7 +567,7 @@ async function verificarDatosPaso1() {
   if (!/^9\d{8}$/.test(cel)) return mostrarAlerta('Ingresa un celular válido de 9 dígitos.', 'error');
   if (!esDocumentoValido(dni, esCE)) {
     return mostrarAlerta(
-      esCE ? 'Ingresa un CE válido (9 a 12 caracteres).' : 'Ingresa un DNI válido de 8 dígitos.',
+      esCE ? 'El Carnet de Extranjería debe tener 9 dígitos numéricos.' : 'Ingresa un DNI válido de 8 dígitos.',
       'error'
     );
   }
