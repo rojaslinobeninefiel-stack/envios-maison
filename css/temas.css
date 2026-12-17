@@ -11,7 +11,7 @@
 .tema-efectos {
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: 50;
   pointer-events: none;
   overflow: hidden;
   contain: strict;
@@ -289,7 +289,7 @@ body.tema-navidad .success-check {
   color: #164b36;
 }
 
-/* Nieve suave en CSS puro (15-20 elementos, GPU transform only) */
+/* Nieve suave en CSS puro (visible sobre fondo y suavemente sobre la tarjeta en móvil) */
 .copo {
   position: absolute;
   top: -12px;
@@ -297,8 +297,9 @@ body.tema-navidad .success-check {
   width: var(--sz, 5px);
   height: var(--sz, 5px);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 248, 232, 0.55) 70%, transparent 100%);
-  opacity: var(--op, 0.65);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(226, 202, 152, 0.72) 55%, transparent 100%);
+  box-shadow: 0 0 4px rgba(197, 155, 72, 0.34);
+  opacity: var(--op, 0.58);
   will-change: transform;
   animation: mdfCaidaNieve var(--dur, 12s) linear var(--del, 0s) infinite;
 }
@@ -403,13 +404,53 @@ body.tema-celebracion .banner-corte strong {
   color: #f6efe0;
 }
 
-body.tema-anonuevo input,
+body.tema-anonuevo input:not([type="checkbox"]),
 body.tema-anonuevo select,
-body.tema-celebracion input,
+body.tema-celebracion input:not([type="checkbox"]),
 body.tema-celebracion select {
   background: rgba(255, 255, 255, 0.055);
   color: #f8f4ea;
   border-color: rgba(216, 181, 108, 0.32);
+}
+
+body.tema-anonuevo input::placeholder,
+body.tema-celebracion input::placeholder {
+  color: rgba(214, 206, 224, 0.56);
+}
+
+body.tema-anonuevo .emergencia-card,
+body.tema-celebracion .emergencia-card {
+  background: rgba(217, 125, 58, 0.14);
+  border-color: rgba(236, 159, 98, 0.45);
+  border-left-color: #e69d5c;
+}
+
+body.tema-anonuevo .emergencia-card.activa,
+body.tema-celebracion .emergencia-card.activa {
+  background: rgba(217, 125, 58, 0.24);
+  border-color: #f0b072;
+}
+
+body.tema-anonuevo .emergencia-card__title,
+body.tema-celebracion .emergencia-card__title {
+  color: #f8c691;
+}
+
+body.tema-anonuevo .emergencia-card__desc,
+body.tema-celebracion .emergencia-card__desc {
+  color: #e2cfc0;
+}
+
+body.tema-anonuevo .terminos-modal__dialog,
+body.tema-celebracion .terminos-modal__dialog {
+  background: #13172b;
+  color: #f6efe0;
+  border-color: rgba(216, 181, 108, 0.45);
+}
+
+body.tema-anonuevo .terminos-link,
+body.tema-celebracion .terminos-link {
+  color: #e6c987;
 }
 
 body.tema-anonuevo select option,
@@ -561,12 +602,12 @@ body.tema-celebracion .btn-soporte-wsp:hover .btn-soporte-wsp__icon {
 @keyframes mdfDestelloDorado {
   0%,
   100% {
-    opacity: 0.12;
+    opacity: 0.1;
     transform: translate3d(0, 0, 0) scale(0.65);
   }
   50% {
-    opacity: 0.85;
-    transform: translate3d(0, -10px, 0) scale(1.25);
+    opacity: 0.62;
+    transform: translate3d(0, -10px, 0) scale(1.2);
   }
 }
 

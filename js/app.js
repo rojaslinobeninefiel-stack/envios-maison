@@ -13,6 +13,7 @@ const WHATSAPP_SOPORTE_MENSAJE = 'Hola Maison de Fiore, necesito ayuda con mi fo
 const URL_BACKEND = 'https://script.google.com/macros/s/AKfycbx-uewz8gK4nMi_ufeaVXg5DPnQzCk-J08nb4BF7VpaKfyjGed3vSerC1OTWqkxUURj6w/exec';
 const CACHE_KEY_SHALOM = 'mdf_catalogo_shalom_v2';
 const CACHE_KEY_SESION = 'mdf_cliente_sesion';
+const CACHE_KEY_TERMINOS = 'mdf_terminos_aceptados';
 
 // Catálogo espejo local Shalom: [DEP, PROV, DIST, SEDE, AEREO_CONF, DIR_EXACTA]
 const ESPEJO_LOCAL_SHALOM = [["AMAZONAS","BAGUA","BAGUA","BAGUA CAPITAL",1,""],["AMAZONAS","BONGARA","JAZAN","PEDRO RUIZ",1,""],["AMAZONAS","CHACHAPOYAS","CHACHAPOYAS","CHACHAPOYAS CO DOS DE MAYO",1,""],["AMAZONAS","CHACHAPOYAS","CHACHAPOYAS","CHACHAPOYAS JR GRAU",1,""],["AMAZONAS","LUYA","LUYA","LUYA",1,""],["AMAZONAS","UTCUBAMBA","BAGUA GRANDE","BAGUA GRANDE",1,""],["ANCASH","CARHUAZ","CARHUAZ","CARHUAZ",1,""],["ANCASH","CASMA","CASMA","CASMA",1,""],["ANCASH","HUARAZ","HUARAZ","AV 27 DE NOVIEMBRE CO",1,""],["ANCASH","HUARAZ","INDEPENDENCIA","HUARAZ INDEPENDENCIA",1,""],["ANCASH","HUARI","HUARI","HUARI",0,""],["ANCASH","HUARMEY","HUARMEY","HUARMEY",1,""],["ANCASH","HUAYLAS","CARAZ","CARAZ",1,""],["ANCASH","SANTA","CHIMBOTE","AV ENRIQUE MEIGGS",1,""],["ANCASH","SANTA","CHIMBOTE","AV JOSE GALVEZ",1,""],["ANCASH","SANTA","CHIMBOTE","AV. LOS PESCADORES CO",1,""],["ANCASH","SANTA","NUEVO CHIMBOTE","AV. PACIFICO BELEN",1,""],["ANCASH","SANTA","NUEVO CHIMBOTE","GARATEA",1,""],["ANCASH","SANTA","NUEVO CHIMBOTE","OVALO DE LA FAMILIA",0,""],["ANCASH","SANTA","NUEVO CHIMBOTE","TRES DE OCTUBRE",1,""],["ANCASH","SANTA","SANTA","SANTA",1,""],["ANCASH","YUNGAY","YUNGAY","YUNGAY",1,""],["APURIMAC","ABANCAY","ABANCAY","ABANCAY CO",1,""],["APURIMAC","ABANCAY","CURAHUASI","CURAHUASI",0,""],["APURIMAC","ANDAHUAYLAS","ANDAHUAYLAS","ANDAHUAYLAS",1,""],["APURIMAC","COTABAMBAS","CHALLHUAHUACHO","CHALLHUAHUACHO",1,""],["AREQUIPA","AREQUIPA","ALTO SELVA ALEGRE","AV AUGUSTO SALAZAR BONDY",0,""],["AREQUIPA","AREQUIPA","ALTO SELVA ALEGRE","AV LIMA",1,""],["AREQUIPA","AREQUIPA","ALTO SELVA ALEGRE","AV LIMA ‘",0,""],["AREQUIPA","AREQUIPA","AREQUIPA","AV PARRA 379",1,""],["AREQUIPA","AREQUIPA","AREQUIPA","MALL LAMBRAMANI",1,""],["AREQUIPA","AREQUIPA","CAYMA","AV CHARCANI",1,""],["AREQUIPA","AREQUIPA","CAYMA","PLAZA LA TOMILLA",1,""],["AREQUIPA","AREQUIPA","CERRO COLORADO","ASOC LAS FLORES - AV 54",1,""],["AREQUIPA","AREQUIPA","CERRO COLORADO","ASOC. NUEVO HORIZONTE - AV. 54",1,""],["AREQUIPA","AREQUIPA","CERRO COLORADO","AUTOPISTA LA JOYA",1,""],["AREQUIPA","AREQUIPA","CERRO COLORADO","AV LOS INCAS",1,""],["AREQUIPA","AREQUIPA","CERRO COLORADO","AV PUMACAHUA",1,""],["AREQUIPA","AREQUIPA","CERRO COLORADO","CIUDAD MUNICIPAL",1,""],["AREQUIPA","AREQUIPA","CERRO COLORADO","ZAMACOLA",1,""],["AREQUIPA","AREQUIPA","JACOBO HUNTER","JACOBO HUNTER",1,""],["AREQUIPA","AREQUIPA","LA JOYA","EL CRUCE LA JOYA",1,""],["AREQUIPA","AREQUIPA","MARIANO MELGAR","MARIANO MELGAR",1,""],["AREQUIPA","AREQUIPA","MIRAFLORES","MIRAFLORES AREQUIPA",1,""],["AREQUIPA","AREQUIPA","PAUCARPATA","AV JESUS",1,""],["AREQUIPA","AREQUIPA","PAUCARPATA","URB MANUEL PRADO",1,""],["AREQUIPA","AREQUIPA","SACHACA","VARIANTE UCHUMAYO CO",1,""],["AREQUIPA","AREQUIPA","SOCABAYA","AV SOCABAYA - LOS TORITOS",1,""],["AREQUIPA","AREQUIPA","SOCABAYA","AV. HORACIO ZEVALLOS",1,""],["AREQUIPA","AREQUIPA","UCHUMAYO","CONGATA",1,""],["AREQUIPA","AREQUIPA","YURA","YURA",1,""],["AREQUIPA","CAMANA","CAMANA","CAMANA",1,""],["AREQUIPA","CARAVELI","CHALA","CHALA",0,""],["AREQUIPA","CASTILLA","APLAO","APLAO",1,""],["AREQUIPA","CAYLLOMA","MAJES","AV COLONIZADORES CO",1,""],["AREQUIPA","CAYLLOMA","MAJES","CALLE YARABAMBA",1,""],["AREQUIPA","ISLAY","COCACHACRA","COCACHACRA",1,""],["AREQUIPA","ISLAY","ISLAY","MATARANI",1,""],["AREQUIPA","ISLAY","MOLLENDO","MOLLENDO CO",1,""],["AYACUCHO","HUAMANGA","AYACUCHO","AYACUCHO CO",1,""],["AYACUCHO","HUAMANGA","CARMEN ALTO","CARMEN ALTO",1,""],["AYACUCHO","HUAMANGA","JESUS NAZARENO","JESUS NAZARENO",1,""],["AYACUCHO","HUAMANGA","SAN JUAN BAUTISTA","SAN JUAN BAUTISTA",1,""],["AYACUCHO","HUANTA","HUANTA","HUANTA",1,""],["CAJAMARCA","CAJABAMBA","CAJABAMBA","CAJABAMBA",1,""],["CAJAMARCA","CAJAMARCA","CAJAMARCA","BARRIO SAN JOSE",1,""],["CAJAMARCA","CAJAMARCA","CAJAMARCA","BARRIO SAN MARTIN",1,""],["CAJAMARCA","CAJAMARCA","CAJAMARCA","CAJAMARCA CO",1,""],["CAJAMARCA","CAJAMARCA","CAJAMARCA","HUAMBOCANCHA BAJA",1,""],["CAJAMARCA","CAJAMARCA","JESUS","HUARACLLA",1,""],["CAJAMARCA","CAJAMARCA","LOS BAÑOS DEL INCA","BANOS DEL INCA",1,""],["CAJAMARCA","CELENDIN","CELENDIN","CELENDIN",1,""],["CAJAMARCA","CHOTA","CHOTA","CHOTA",1,""],["CAJAMARCA","CONTUMAZA","CHILETE","CHILETE - AGENTE",1,""],["CAJAMARCA","CONTUMAZA","YONAN","TEMBLADERA CAJAMARCA",1,""],["CAJAMARCA","CUTERVO","CUTERVO","CUTERVO",1,""],["CAJAMARCA","HUALGAYOC","BAMBAMARCA","BAMBAMARCA",1,""],["CAJAMARCA","JAEN","JAEN","JAEN CO",0,""],["CAJAMARCA","SAN IGNACIO","SAN IGNACIO","SAN IGNACIO",0,""],["CAJAMARCA","SAN MARCOS","PEDRO GALVEZ","SAN MARCOS",1,""],["CAJAMARCA","SAN MIGUEL","SAN MIGUEL","SAN MIGUEL CAJAMARCA",1,""],["CAJAMARCA","SAN PABLO","SAN PABLO","SAN PABLO CAJAMARCA",1,""],["CALLAO","CALLAO","BELLAVISTA","BELLAVISTA CALLAO",1,""],["CALLAO","CALLAO","CALLAO","AV BERTELLO CALLAO",1,""],["CALLAO","CALLAO","CALLAO","AV QUILCA",1,""],["CALLAO","CALLAO","CALLAO","AV SAENZ PENA",1,""],["CALLAO","CALLAO","CALLAO","CALLAO FAUCETT",1,""],["CALLAO","CALLAO","LA PERLA","OVALO LA PERLA",1,""],["CALLAO","CALLAO","MI PERU","MI PERU",1,""],["CALLAO","CALLAO","MI PERU","MI PERU ‘",0,""],["CALLAO","CALLAO","VENTANILLA","PACHACUTEC AV 150",1,""],["CALLAO","CALLAO","VENTANILLA","PACHACUTEC PDRO CHINITAS",1,""],["CALLAO","CALLAO","VENTANILLA","PACHACUTEC PDRO VC",1,""],["CALLAO","CALLAO","VENTANILLA","PARAD. LOS LICENCIADOS",1,""],["CUSCO","ANTA","ANTA","ANTA IZCUCHACA",1,""],["CUSCO","CALCA","CALCA","CUSCO CALCA",1,""],["CUSCO","CALCA","PISAC","PISAC",1,""],["CUSCO","CANCHIS","COMBAPATA","COMBAPATA",1,""],["CUSCO","CANCHIS","SICUANI","SICUANI AV CONFEDERACION CO",1,""],["CUSCO","CANCHIS","SICUANI","SICUANI AV MANUEL CALLO",1,""],["CUSCO","CHUMBIVILCAS","SANTO TOMAS","SANTO TOMAS",1,""],["CUSCO","CUSCO","CUSCO","TICA TICA",1,""],["CUSCO","CUSCO","SAN JERONIMO","SAN JERONIMO",1,""],["CUSCO","CUSCO","SAN SEBASTIAN","CACHIMAYO - SAN SEBASTIAN",1,""],["CUSCO","CUSCO","SAN SEBASTIAN","CUSCO CO VIA EVITAMIENTO",1,""],["CUSCO","CUSCO","SAN SEBASTIAN","VIA EXPRESA SUR",1,""],["CUSCO","CUSCO","SANTIAGO","AV ANTONIO LORENA",1,""],["CUSCO","CUSCO","SANTIAGO","HUANCARO",1,""],["CUSCO","CUSCO","SANTIAGO","URB. BANCOPATA AV. INDUSTRIAL",1,""],["CUSCO","CUSCO","WANCHAQ","AV PACHACUTEC",1,""],["CUSCO","CUSCO","WANCHAQ","CUSCO PARQUE INDUSTRIAL",1,""],["CUSCO","CUSCO","WANCHAQ","VELASCO ASTETE",1,""],["CUSCO","ESPINAR","YAURI ( ESPINAR )","ESPINAR",1,""],["CUSCO","LA CONVENCION","PICHARI","PICHARI",0,""],["CUSCO","LA CONVENCION","SANTA ANA","QUILLABAMBA",1,""],["CUSCO","QUISPICANCHI","OCONGATE","OCONGATE",1,""],["CUSCO","QUISPICANCHI","OROPESA","OROPESA",1,""],["CUSCO","QUISPICANCHI","URCOS","URCOS",1,""],["CUSCO","URUBAMBA","CHINCHERO","CHINCHERO",1,""],["CUSCO","URUBAMBA","URUBAMBA","CUSCO URUBAMBA",1,""],["HUANCAVELICA","HUANCAVELICA","HUANCAVELICA","BARRIO STA ANA CO",1,""],["HUANCAVELICA","HUANCAVELICA","HUANCAVELICA","BARRIO YANANACO",0,""],["HUANUCO","AMBO","AMBO","AMBO",1,""],["HUANUCO","HUANUCO","AMARILIS","AMARILIS CO",1,""],["HUANUCO","HUANUCO","HUANUCO","JR MAYRO",1,""],["HUANUCO","LEONCIO PRADO","JOSE CRESPO Y CASTILLO","AUCAYACU",1,""],["HUANUCO","LEONCIO PRADO","RUPA RUPA","TINGO MARIA - LEONCIO PRADO",0,""],["HUANUCO","LEONCIO PRADO","RUPA RUPA","TINGO MARIA CO BUENOS AIRES",0,""],["ICA","CHINCHA","CHINCHA ALTA","CALLE LOS ANGELES",1,""],["ICA","CHINCHA","CHINCHA ALTA","PROLONG LUIS MASSARO",1,""],["ICA","CHINCHA","PUEBLO NUEVO","CHINCHA PUEBLO NUEVO",1,""],["ICA","CHINCHA","SUNAMPE","SUNAMPE CO",0,""],["ICA","ICA","ICA","ICA SAN JOAQUIN",1,""],["ICA","ICA","ICA","ICA URB. MANZANILLA",1,""],["ICA","ICA","LA TINGUIÑA","LA TINGUINA",1,""],["ICA","ICA","PARCONA","PARCONA",1,""],["ICA","ICA","SALAS","SALAS ICA",1,""],["ICA","ICA","SANTIAGO","ICA SANTIAGO",1,""],["ICA","ICA","SUBTANJALLA","ICA SUBTANJALLA CO",1,""],["ICA","NAZCA","MARCONA","SAN JUAN DE MARCONA",1,""],["ICA","NAZCA","NAZCA","AV CIRCUNVALACION NAZCA",1,""],["ICA","NAZCA","VISTA ALEGRE","VISTA ALEGRE CO",1,""],["ICA","PISCO","PISCO","AV ABRAHAM VALDELOMAR CO",1,""],["ICA","PISCO","PISCO","LA VILLA CRUCE PISCO",1,""],["ICA","PISCO","SAN CLEMENTE","SAN CLEMENTE",1,""],["JUNIN","CHANCHAMAYO","BAJO PICHANAQUI","PICHANAKI",1,""],["JUNIN","CHANCHAMAYO","LA MERCED","LA MERCED",1,""],["JUNIN","CHANCHAMAYO","PERENE","PERENE",1,""],["JUNIN","CHANCHAMAYO","SAN RAMON","SAN RAMON",1,""],["JUNIN","CHUPACA","CHUPACA","CHUPACA",1,""],["JUNIN","CONCEPCION","CONCEPCION","CONCEPCION",1,""],["JUNIN","HUANCAYO","CHILCA","CHILCA CO LEONCIO PRADO",1,""],["JUNIN","HUANCAYO","CHILCA","CHILCA HUANCAYO",1,""],["JUNIN","HUANCAYO","EL TAMBO","AV CIRCUNVALACION CRUCE CON MARIATEGUI",0,""],["JUNIN","HUANCAYO","EL TAMBO","AV MARISCAL CASTILLA PARQ INDUSTRIAL",0,""],["JUNIN","HUANCAYO","EL TAMBO","CIUDAD UNIVERSITARIA",1,""],["JUNIN","HUANCAYO","EL TAMBO","PIO PATA",1,""],["JUNIN","HUANCAYO","HUANCAYO","HUANCAYO JR. ICA",1,""],["JUNIN","HUANCAYO","HUANCAYO","SAN CARLOS HUANCAYO",1,""],["JUNIN","HUANCAYO","HUANCAYO","TERMINAL LOS ANDES",1,""],["JUNIN","HUANCAYO","PILCOMAYO","PILCOMAYO",1,""],["JUNIN","HUANCAYO","SAN AGUSTIN","SAN AGUSTIN DE CAJAS",1,""],["JUNIN","HUANCAYO","SAPALLANGA","SAPALLANGA",0,""],["JUNIN","JAUJA","JAUJA","JAUJA",1,""],["JUNIN","JAUJA","JAUJA","TERMINAL JAUJA",1,""],["JUNIN","SATIPO","MAZAMARI","MAZAMARI",1,""],["JUNIN","SATIPO","PANGOA","PANGOA",1,""],["JUNIN","SATIPO","SATIPO","SATIPO",1,""],["JUNIN","TARMA","TARMA","TARMA",1,""],["JUNIN","YAULI","LA OROYA","LA OROYA",1,""],["LA LIBERTAD","ASCOPE","CASA GRANDE","CASA GRANDE",1,""],["LA LIBERTAD","ASCOPE","PAIJAN","PAIJAN",1,""],["LA LIBERTAD","CHEPEN","CHEPEN","CHEPEN",1,""],["LA LIBERTAD","CHEPEN","PACANGA","PACANGUILLA",1,""],["LA LIBERTAD","OTUZCO","OTUZCO","OTUZCO",1,""],["LA LIBERTAD","PACASMAYO","GUADALUPE","CIUDAD DE DIOS",1,""],["LA LIBERTAD","PACASMAYO","GUADALUPE","GUADALUPE LA LIBERTAD",1,""],["LA LIBERTAD","PACASMAYO","PACASMAYO","PACASMAYO CENTRO",1,""],["LA LIBERTAD","PACASMAYO","PACASMAYO","PACASMAYO LAS PALMERAS",0,""],["LA LIBERTAD","PACASMAYO","PACASMAYO","PACASMAYO LAS PALMERAS - AEREC",1,""],["LA LIBERTAD","PACASMAYO","SAN PEDRO DE LLOC","SAN PEDRO DE LLOC",0,""],["LA LIBERTAD","SANCHEZ CARRION","HUAMACHUCO","HUAMACHUCO",1,""],["LA LIBERTAD","TRUJILLO","EL PORVENIR","ALTO TRUJILLO",1,""],["LA LIBERTAD","TRUJILLO","EL PORVENIR","AV HERMANOS ANGULO",1,""],["LA LIBERTAD","TRUJILLO","EL PORVENIR","AV. 12 DE NOVIEMBRE",0,""],["LA LIBERTAD","TRUJILLO","EL PORVENIR","AV. LAS MAGNOLIAS",1,""],["LA LIBERTAD","TRUJILLO","EL PORVENIR","JR. CAHUIDE",1,""],["LA LIBERTAD","TRUJILLO","HUANCHACO","EL MILAGRO",1,""],["LA LIBERTAD","TRUJILLO","HUANCHACO","OVALO HUANCHACO CO",1,""],["LA LIBERTAD","TRUJILLO","LA ESPERANZA","AV TAHUANTINSUYO",1,""],["LA LIBERTAD","TRUJILLO","LA ESPERANZA","WICHANZAO",1,""],["LA LIBERTAD","TRUJILLO","MOCHE","MOCHE",1,""],["LA LIBERTAD","TRUJILLO","TRUJILLO","ATAHUALPA",1,""],["LA LIBERTAD","TRUJILLO","TRUJILLO","AV HNOS UCEDA - AMERICA NORTE",0,""],["LA LIBERTAD","TRUJILLO","TRUJILLO","CALLE LIVERPOOL",1,""],["LA LIBERTAD","TRUJILLO","TRUJILLO","CALLE SANTA CRUZ - AMERICA SUR",0,""],["LA LIBERTAD","TRUJILLO","TRUJILLO","OVALO PAPAL",1,""],["LA LIBERTAD","TRUJILLO","TRUJILLO","TRUJILLO LA PERLA",1,""],["LA LIBERTAD","TRUJILLO","VICTOR LARCO HERRERA","AV LARCO",1,""],["LA LIBERTAD","VIRU","CHAO","CHAO",1,""],["LA LIBERTAD","VIRU","VIRU","PUENTE VIRU",1,""],["LA LIBERTAD","VIRU","VIRU","VIRU CENTRO",1,""],["LAMBAYEQUE","CHICLAYO","CHICLAYO","AV LAS AMERICAS",1,""],["LAMBAYEQUE","CHICLAYO","CHICLAYO","CALLE TACNA",1,""],["LAMBAYEQUE","CHICLAYO","CHICLAYO","MIRAFLORES CHICLAYO",1,""],["LAMBAYEQUE","CHICLAYO","CHONGOYAPE","CHONGOYAPE",1,""],["LAMBAYEQUE","CHICLAYO","JOSE LEONARDO ORTIZ","AV BALTA CDRA. 36",0,""],["LAMBAYEQUE","CHICLAYO","JOSE LEONARDO ORTIZ","CALLE TAHUANTINSUYO",0,""],["LAMBAYEQUE","CHICLAYO","LA VICTORIA","AV VICTOR R. HAYA CO",1,""],["LAMBAYEQUE","CHICLAYO","MONSEFU","MONSEFU",1,""],["LAMBAYEQUE","CHICLAYO","PATAPO","PATAPO",1,""],["LAMBAYEQUE","CHICLAYO","PIMENTEL","PIMENTEL",1,""],["LAMBAYEQUE","CHICLAYO","POMALCA","POMALCA",1,""],["LAMBAYEQUE","CHICLAYO","REQUE","REQUE",1,""],["LAMBAYEQUE","CHICLAYO","TUMAN","TUMAN",1,""],["LAMBAYEQUE","FERREÑAFE","FERREÑAFE","FERRENAFE",1,""],["LAMBAYEQUE","LAMBAYEQUE","JAYANCA","JAYANCA",1,""],["LAMBAYEQUE","LAMBAYEQUE","LAMBAYEQUE","LAMBAYEQUE CENTRO",1,""],["LAMBAYEQUE","LAMBAYEQUE","LAMBAYEQUE","LAMBAYEQUE PANAMERICANA",0,""],["LAMBAYEQUE","LAMBAYEQUE","MORROPE","MORROPE",1,""],["LAMBAYEQUE","LAMBAYEQUE","MOTUPE","MOTUPE",1,""],["LAMBAYEQUE","LAMBAYEQUE","OLMOS","OLMOS",1,""],["LAMBAYEQUE","LAMBAYEQUE","TUCUME","TUCUME",1,""],["LIMA","BARRANCA","BARRANCA","BARRANCA",1,""],["LIMA","BARRANCA","PARAMONGA","PARAMONGA",1,""],["LIMA","BARRANCA","SUPE","SUPE",1,""],["LIMA","CAÑETE","CHILCA","ANT PANAM SUR CDRA 11",1,""],["LIMA","CAÑETE","IMPERIAL","CANETE IMPERIAL",1,""],["LIMA","CAÑETE","MALA","MALA",1,""],["LIMA","CAÑETE","NUEVO IMPERIAL","NUEVO IMPERIAL CO",1,""],["LIMA","CAÑETE","SAN VICENTE DE CAÑETE","CANETE SAN VICENTE",1,""],["LIMA","HUARAL","CHANCAY","CHANCAY",1,""],["LIMA","HUARAL","HUARAL","HUARAL",1,""],["LIMA","HUAROCHIRI","SAN ANTONIO","JICAMARCA",1,""],["LIMA","HUAURA","HUACHO","HUACHO AV INDACOCHEA",1,""],["LIMA","HUAURA","HUACHO","SALAVERRY HUACHO CO",1,""],["LIMA","HUAURA","HUAURA","HUAURA",1,""],["LIMA","HUAURA","SAYAN","SAYAN",1,""],["LIMA","LIMA","ANCON","ANCON",1,""],["LIMA","LIMA","ATE-VITARTE","AV EL SOL",1,""],["LIMA","LIMA","ATE-VITARTE","AV ESPERANZA",1,""],["LIMA","LIMA","ATE-VITARTE","AV MARCO PUENTE",1,""],["LIMA","LIMA","ATE-VITARTE","HUAYCAN AV HORACIO ZEVALLOS",1,""],["LIMA","LIMA","ATE-VITARTE","HUAYCAN AV JOSE C MARIATEGUI",1,""],["LIMA","LIMA","ATE-VITARTE","HUAYCAN EL DESCANSO",1,""],["LIMA","LIMA","ATE-VITARTE","HUAYCAN ENTRADA",1,""],["LIMA","LIMA","ATE-VITARTE","LOS SAUCES",1,""],["LIMA","LIMA","ATE-VITARTE","PUENTE SANTA ANITA",1,""],["LIMA","LIMA","ATE-VITARTE","SANTA CLARA",1,""],["LIMA","LIMA","ATE-VITARTE","URB SANTA ELVIRA",1,""],["LIMA","LIMA","BREÑA","AV VENEZUELA",1,""],["LIMA","LIMA","BREÑA","JR. HUARAZ - BRENA",1,""],["LIMA","LIMA","CARABAYLLO","AV JOSE SACO ROJAS",1,""],["LIMA","LIMA","CARABAYLLO","AV TUPAC AMARU KM. 19",1,""],["LIMA","LIMA","CARABAYLLO","AV. TUPAC AMARU KM. 23.5",1,""],["LIMA","LIMA","CARABAYLLO","CARABAYLLO ESTABLO",1,""],["LIMA","LIMA","CARABAYLLO","EL PROGRESO KM 22",1,""],["LIMA","LIMA","CARABAYLLO","SANTO DOMINGO",1,""],["LIMA","LIMA","CARABAYLLO","TUNGASUCA",1,""],["LIMA","LIMA","CERCADO LIMA","AV NICOLAS DUEWAS CDRA",0,""],["LIMA","LIMA","CERCADO LIMA","LIMA AV TINGO MARIA",1,""],["LIMA","LIMA","CERCADO LIMA","MALVINAS - JR. GARCIA VILLON",1,""],["LIMA","LIMA","CERCADO LIMA","MALVINAS - JR. RICARDO TRENEMAN",1,""],["LIMA","LIMA","CHORRILLOS","CHORRILLOS CO",1,""],["LIMA","LIMA","CHORRILLOS","CHORRILLOS LOS FAISANES",1,""],["LIMA","LIMA","CHORRILLOS","LAS DELICIAS DE VILLA",1,""],["LIMA","LIMA","CHORRILLOS","MEGAPLAZA CHORRILLOS",1,""],["LIMA","LIMA","CIENEGUILLA","CIENEGUILLA KM. 14.5",1,""],["LIMA","LIMA","COMAS","AV UNIV. RETABLO",1,""],["LIMA","LIMA","COMAS","AV UNIV. RETABLO CC",0,""],["LIMA","LIMA","COMAS","AV. TRAPICHE",1,""],["LIMA","LIMA","COMAS","AV. UNIV. PARQUE SINCHI ROCA",1,""],["LIMA","LIMA","COMAS","AÑO NUEVO",1,""],["LIMA","LIMA","COMAS","URB. REPARTICION",1,""],["LIMA","LIMA","EL AGUSTINO","JIRON ANCASH",1,""],["LIMA","LIMA","EL AGUSTINO","PUENTE NUEVO",1,""],["LIMA","LIMA","INDEPENDENCIA","CALLE A CON AV INDUSTRIAL",1,""],["LIMA","LIMA","INDEPENDENCIA","LA CINCUENTA",1,""],["LIMA","LIMA","INDEPENDENCIA","MEGAPLAZA INDEPENDENCIA",1,""],["LIMA","LIMA","INDEPENDENCIA","PLAZA NORTE ENTREGAS",1,""],["LIMA","LIMA","JESUS MARIA","JESUS MARIA",1,""],["LIMA","LIMA","JESUS MARIA","REAL PLAZA SALAVERRY",1,""],["LIMA","LIMA","LA MOLINA","AV ALAMEDA DEL CORREGIDOR",1,""],["LIMA","LIMA","LA MOLINA","AV FLORA TRISTAN",1,""],["LIMA","LIMA","LA MOLINA","AV LA FONTANA",1,""],["LIMA","LIMA","LA MOLINA","AV. LA MOLINA CDRA. 35",1,""],["LIMA","LIMA","LA MOLINA","LOS FRESNOS",1,""],["LIMA","LIMA","LA MOLINA","PARQUE LA MOLINA",1,""],["LIMA","LIMA","LA VICTORIA","AV MEXICO CO",1,""],["LIMA","LIMA","LA VICTORIA","AV. CANADA",1,""],["LIMA","LIMA","LA VICTORIA","JR. RAYMONDI",1,""],["LIMA","LIMA","LINCE","AV JOSE LEAL CDRA",1,""],["LIMA","LIMA","LINCE","JR CASANOVA CON PETIT THOUARS",1,""],["LIMA","LIMA","LOS OLIVOS","AV HUANDOY CON AV CENTRAL",1,""],["LIMA","LIMA","LOS OLIVOS","AV HUANDOY CON MARANON",1,""],["LIMA","LIMA","LOS OLIVOS","AV. ANGELICA GAMARRA",1,""],["LIMA","LIMA","LOS OLIVOS","AV. CARLOS IZAGUIRRE CDRA. 14",1,""],["LIMA","LIMA","LOS OLIVOS","AV. DOS DE OCTUBRE",1,""],["LIMA","LIMA","LOS OLIVOS","AV. LAS PALMERAS",1,""],["LIMA","LIMA","LOS OLIVOS","AV. LOS PLATINOS",1,""],["LIMA","LIMA","LOS OLIVOS","PRO",1,""],["LIMA","LIMA","LOS OLIVOS","SEGUNDA DE PRO",0,""],["LIMA","LIMA","LURIGANCHO","CHOSICA",1,""],["LIMA","LIMA","LURIGANCHO","SANTA MARIA DE HUACHIPA",1,""],["LIMA","LIMA","LURIN","NUEVO LURIN",1,""],["LIMA","LIMA","LURIN","PUENTE LURIN",1,""],["LIMA","LIMA","MAGDALENA DEL MAR","MAGDALENA DEL MAR",1,""],["LIMA","LIMA","MIRAFLORES","LARCOMAR",1,""],["LIMA","LIMA","PACHACAMAC","AV MANUEL VALLE",1,""],["LIMA","LIMA","PACHACAMAC","EL RETAMAL",0,""],["LIMA","LIMA","PACHACAMAC","LA CURVA DE MANCHAY",1,""],["LIMA","LIMA","PACHACAMAC","MANCHAY TRES MARIAS",0,""],["LIMA","LIMA","PUEBLO LIBRE","AV BOLIVAR",1,""],["LIMA","LIMA","PUEBLO LIBRE","AV. LA MARINA",1,""],["LIMA","LIMA","PUENTE PIEDRA","AV BUENOS AIRES",1,""],["LIMA","LIMA","PUENTE PIEDRA","AV. SAN LORENZO",1,""],["LIMA","LIMA","PUENTE PIEDRA","OVALO PUENTE PIEDRA",1,""],["LIMA","LIMA","PUENTE PIEDRA","PUENTE ARICA",1,""],["LIMA","LIMA","PUENTE PIEDRA","ZAPALLAL",1,""],["LIMA","LIMA","PUNTA HERMOSA","PUNTA HERMOSA",0,""],["LIMA","LIMA","RIMAC","RIMAC AV. AMANCAES",1,""],["LIMA","LIMA","RIMAC","RIMAC GUARDIA REPUBLICANA CDRA",1,""],["LIMA","LIMA","SAN BORJA","AV. ANGAMOS",1,""],["LIMA","LIMA","SAN BORJA","AVIACION 2819",1,""],["LIMA","LIMA","SAN JUAN DE LURIGANCHO","AV CENTRAL SJL",1,""],["LIMA","LIMA","SAN JUAN DE LURIGANCHO","AV CIRCUNVALACION SJL",1,""],["LIMA","LIMA","SAN JUAN DE LURIGANCHO","AV MALECON CHECA CDRA",0,""],["LIMA","LIMA","SAN JUAN DE LURIGANCHO","AV SANTA ROSA URB LOS ALAMOS",0,""],["LIMA","LIMA","SAN JUAN DE LURIGANCHO","AV. 13 DE ENERO",1,""],["LIMA","LIMA","SAN JUAN DE LURIGANCHO","AV. DEL MERCADO",1,""],["LIMA","LIMA","SAN JUAN DE LURIGANCHO","AV. SANTA ROSA CRUCE AV. EL SOL",0,""],["LIMA","LIMA","SAN JUAN DE LURIGANCHO","BAYOVAR",1,""],["LIMA","LIMA","SAN JUAN DE LURIGANCHO","CAMPOY",1,""],["LIMA","LIMA","SAN JUAN DE LURIGANCHO","CANTO GRANDE",1,""],["LIMA","LIMA","SAN JUAN DE LURIGANCHO","CRUZ DE MOTUPE",1,""],["LIMA","LIMA","SAN JUAN DE LURIGANCHO","JR CHINCHAYSUYO CDRA",0,""],["LIMA","LIMA","SAN JUAN DE LURIGANCHO","JR CHINCHAYSUYO CORA",1,""],["LIMA","LIMA","SAN JUAN DE LURIGANCHO","LOS PINOS",1,""],["LIMA","LIMA","SAN JUAN DE LURIGANCHO","SJL - AV. PROCERES",1,""],["LIMA","LIMA","SAN JUAN DE LURIGANCHO","SJL - LAS FLORES",1,""],["LIMA","LIMA","SAN JUAN DE MIRAFLORES","ATOCONGO",1,""],["LIMA","LIMA","SAN JUAN DE MIRAFLORES","AV LOS PRECURSORES",0,""],["LIMA","LIMA","SAN JUAN DE MIRAFLORES","AV MIGUEL GRAU PAMPLONA ALTA",0,""],["LIMA","LIMA","SAN JUAN DE MIRAFLORES","AV SAN JUAN PAMPLONA ALTA",0,""],["LIMA","LIMA","SAN JUAN DE MIRAFLORES","AV. CANEVARO",1,""],["LIMA","LIMA","SAN JUAN DE MIRAFLORES","MARIA AUXILIADORA",1,""],["LIMA","LIMA","SAN MARTIN DE PORRES","AV CENTRAL SMP",1,""],["LIMA","LIMA","SAN MARTIN DE PORRES","AV JOSE GRANDA CDRA 38",1,""],["LIMA","LIMA","SAN MARTIN DE PORRES","AV JOSE GRANDA CDRA. 25",1,""],["LIMA","LIMA","SAN MARTIN DE PORRES","AV UNIVERSITARIA CON IZAGUIRRE",0,""],["LIMA","LIMA","SAN MARTIN DE PORRES","AV. CANTA CALLAO CON ALISOS",0,""],["LIMA","LIMA","SAN MARTIN DE PORRES","AV. CANTA CALLAO CON IZAGUIRRE",0,""],["LIMA","LIMA","SAN MARTIN DE PORRES","AV. CARLOS IZAGUIRRE CUADRA 23",0,""],["LIMA","LIMA","SAN MARTIN DE PORRES","AV. DOMINICOS CDRA 14",1,""],["LIMA","LIMA","SAN MARTIN DE PORRES","AV. GERARDO UNGER CDRA 64",0,""],["LIMA","LIMA","SAN MARTIN DE PORRES","AV. GERARDO UNGER CDRA 64 - AEREC",1,""],["LIMA","LIMA","SAN MARTIN DE PORRES","AV. GERARDO UNGER CDRA 64 - AERI",0,""],["LIMA","LIMA","SAN MARTIN DE PORRES","AV. LIMA CDRA 38",1,""],["LIMA","LIMA","SAN MARTIN DE PORRES","AV. PERU 15",1,""],["LIMA","LIMA","SAN MARTIN DE PORRES","AV. UNIVERSITARIA CDRA. 16",1,""],["LIMA","LIMA","SAN MARTIN DE PORRES","AV. UNIVERSITARIA CDRA. 16 - AEREC",1,""],["LIMA","LIMA","SAN MARTIN DE PORRES","FIORI",1,""],["LIMA","LIMA","SAN MARTIN DE PORRES","GERMAN AGUIRRE",1,""],["LIMA","LIMA","SAN MARTIN DE PORRES","SMP - AV. PROCERES",1,""],["LIMA","LIMA","SAN MARTIN DE PORRES","SMP AV BERTELLO",1,""],["LIMA","LIMA","SAN MARTIN DE PORRES","SMP AV PACASMAYO",0,""],["LIMA","LIMA","SAN MARTIN DE PORRES","SMP AV PACASMAYO. ‘",0,""],["LIMA","LIMA","SANTA ANITA","AV SANTA ROSA - STA ANITA",1,""],["LIMA","LIMA","SANTA ANITA","AV. HUAROCHIRI",1,""],["LIMA","LIMA","SANTA ANITA","URB UNIVERSAL",1,""],["LIMA","LIMA","SANTA ROSA","SANTA ROSA",1,""],["LIMA","LIMA","SANTIAGO DE SURCO","AV TOMAS MARSANO - LA BOLICHERA",0,""],["LIMA","LIMA","SANTIAGO DE SURCO","HIGUERETA",1,""],["LIMA","LIMA","SANTIAGO DE SURCO","SURCO MATEO PUMACAHUA",1,""],["LIMA","LIMA","SURQUILLO","AV. PRINCIPAL",1,""],["LIMA","LIMA","SURQUILLO","REP. DE PANAMA",1,""],["LIMA","LIMA","VILLA EL SALVADOR","01 DE MAYO",1,""],["LIMA","LIMA","VILLA EL SALVADOR","AV. CESAR VALLEJO",1,""],["LIMA","LIMA","VILLA EL SALVADOR","AV. PASTOR SEVILLA",1,""],["LIMA","LIMA","VILLA EL SALVADOR","OVALO MARIATEGUI",1,""],["LIMA","LIMA","VILLA MARIA DEL TRIUNFO","AV. LIMA - VMT",1,""],["LIMA","LIMA","VILLA MARIA DEL TRIUNFO","AV. VILLA MARIA",1,""],["LIMA","LIMA","VILLA MARIA DEL TRIUNFO","LA TABLADA ZONA NUEVA",0,""],["LIMA","LIMA","VILLA MARIA DEL TRIUNFO","LAS CONCHITAS",1,""],["LIMA","LIMA","VILLA MARIA DEL TRIUNFO","NUEVA ESPERANZA VMT",1,""],["LIMA","LIMA","VILLA MARIA DEL TRIUNFO","PESQUERO",1,""],["LIMA","OYON","CHURIN","CHURIN",1,""],["LORETO","ALTO AMAZONAS","YURIMAGUAS","YURIMAGUAS",1,""],["LORETO","MAYNAS","IQUITOS","IQUITOS AV TUPAC AMARU",1,""],["LORETO","MAYNAS","IQUITOS","IQUITOS CO JR. BOLOGNESI",1,""],["LORETO","MAYNAS","IQUITOS","IQUITOS JR PABLO ROSSEL",1,""],["LORETO","MAYNAS","IQUITOS SAN JUAN BAUTISTA","AV JOSE A. QUINONES",0,""],["LORETO","MAYNAS","IQUITOS SAN JUAN BAUTISTA","AV PARTICIPACION PARCELA",0,""],["LORETO","MAYNAS","IQUITOS SAN JUAN BAUTISTA","CTRA IQUITOS NAUTA",0,""],["LORETO","MAYNAS","PUNCHANA","PUNCHANA",1,""],["MADRE DE DIOS","TAHUAMANU","IBERIA","IBERIA",1,""],["MADRE DE DIOS","TAMBOPATA","INAMBARI","MAZUKO",1,""],["MADRE DE DIOS","TAMBOPATA","LAS PIEDRAS","EL TRIUNFO",1,""],["MADRE DE DIOS","TAMBOPATA","TAMBOPATA","AV 15 DE AGOSTO",1,""],["MADRE DE DIOS","TAMBOPATA","TAMBOPATA","TAMBOPATA AV CIRCUNVALACION",0,""],["MADRE DE DIOS","TAMBOPATA","TAMBOPATA","TAMBOPATA AV UCAYALI CO",0,""],["MOQUEGUA","ILO","ILO","ILO CO PAMPA INALAMBRICA",1,""],["MOQUEGUA","ILO","ILO","ILO PUERTO",1,""],["MOQUEGUA","ILO","PACOCHA","ILO PACOCHA",1,""],["MOQUEGUA","MARISCAL NIETO","MOQUEGUA","CALLE LIMA",1,""],["MOQUEGUA","MARISCAL NIETO","MOQUEGUA","CHEN CHEN",1,""],["MOQUEGUA","MARISCAL NIETO","MOQUEGUA","QUEBRADA LAS LECHUZAS CO",0,""],["MOQUEGUA","MARISCAL NIETO","MOQUEGUA","SAN ANTONIO",0,""],["PASCO","OXAPAMPA","OXAPAMPA","OXAPAMPA",1,""],["PASCO","OXAPAMPA","VILLA RICA","VILLA RICA",1,""],["PASCO","PASCO","CHAUPIMARCA","CERRO DE PASCO",1,""],["PASCO","PASCO","HUAYLLAY","HUAYLLAY",1,""],["PIURA","AYABACA","AYABACA","AYABACA",1,""],["PIURA","AYABACA","PAIMAS","PAIMAS",1,""],["PIURA","HUANCABAMBA","HUANCABAMBA","HUANCABAMBA",1,""],["PIURA","MORROPON","CHULUCANAS","CHULUCANAS",1,""],["PIURA","MORROPON","MORROPON","MORROPON",1,""],["PIURA","PAITA","PAITA","PAITA",1,""],["PIURA","PIURA","26 DE OCTUBRE","AAHH SANTA ROSA PIURA",1,""],["PIURA","PIURA","26 DE OCTUBRE","AV. GULLMAN",1,""],["PIURA","PIURA","26 DE OCTUBRE","CALLE EMAUS",1,""],["PIURA","PIURA","26 DE OCTUBRE","PARQUE INDUSTRIAL CO PIURA FUTURA",0,""],["PIURA","PIURA","CASTILLA","AV TACNA",1,""],["PIURA","PIURA","CASTILLA","TACALA",1,""],["PIURA","PIURA","CATACAOS","CATACAOS",1,""],["PIURA","PIURA","LA UNION","LA UNION",1,""],["PIURA","PIURA","LAS LOMAS","LAS LOMAS",1,""],["PIURA","PIURA","PIURA","AV RAUL MATA LA CRUZ- DOS GRIFOS",0,""],["PIURA","PIURA","PIURA","AV. GRAU",1,""],["PIURA","PIURA","PIURA","AV. LUIS EGUIGUREN",1,""],["PIURA","PIURA","TAMBO GRANDE","TAMBO GRANDE",1,""],["PIURA","SECHURA","SECHURA","SECHURA",1,""],["PIURA","SULLANA","BELLAVISTA","BELLAVISTA SULLANA",1,""],["PIURA","SULLANA","IGNACIO ESCUDERO","IGNACIO ESCUDERO",1,""],["PIURA","SULLANA","SULLANA","SULLANA CO ZONA INDUSTRIAL",1,""],["PIURA","SULLANA","SULLANA","SULLANA SANTA ROSA",1,""],["PIURA","TALARA","EL ALTO","EL ALTO",0,""],["PIURA","TALARA","ELALTO","EL ALTO",1,""],["PIURA","TALARA","LOS ORGANOS","LOS ORGANOS",1,""],["PIURA","TALARA","MANCORA","MANCORA",1,""],["PIURA","TALARA","PARIÑAS","TALARA ALTA 9 DE OCTUBRE",1,""],["PIURA","TALARA","PARIÑAS","TALARA BAJA PARQUE 22",1,""],["PIURA","TALARA","PARIÑAS","TALARA CO ASOC CALIFORNIA",1,""],["PUNO","AZANGARO","AZANGARO","AZANGARO",1,""],["PUNO","CHUCUITO","DESAGUADERO","DESAGUADERO",1,""],["PUNO","EL COLLAO","ILAVE","ILAVE",1,""],["PUNO","MELGAR","AYAVIRI","AYAVIRI",1,""],["PUNO","PUNO","PUNO","ALTO PUNO",1,""],["PUNO","PUNO","PUNO","AV 4 DE NOVIEMBRE CO",1,""],["PUNO","PUNO","PUNO","AV COSTANERA",1,""],["PUNO","PUNO","PUNO","SALCEDO",1,""],["PUNO","SAN ROMAN","JULIACA","AV HEROES DEL PACIFICO CO",1,""],["PUNO","SAN ROMAN","JULIACA","AV INDEPENDENCIA",1,""],["PUNO","SAN ROMAN","JULIACA","AV. HUANCANE CDRA",1,""],["PUNO","SAN ROMAN","JULIACA","AV. LAMPA",1,""],["PUNO","SAN ROMAN","JULIACA","AV. MODESTO BORDA",1,""],["PUNO","SAN ROMAN","JULIACA","JR AGUSTIN GAMARRA",1,""],["PUNO","SAN ROMAN","JULIACA","JR. MAMA OCLLO",1,""],["PUNO","SAN ROMAN","JULIACA","LAS MERCEDES",1,""],["SAN MARTIN","BELLAVISTA","BELLAVISTA","SAN MARTIN BELLAVISTA",1,""],["SAN MARTIN","EL DORADO","SAN JOSE DE SISA","SAN JOSE DE SISA",1,""],["SAN MARTIN","HUALLAGA","SAPOSOA","SAPOSOA",0,""],["SAN MARTIN","LAMAS","LAMAS","LAMAS",1,""],["SAN MARTIN","MARISCAL CACERES","JUANJUI","JUANJUI CENTRO",1,""],["SAN MARTIN","MARISCAL CACERES","JUANJUI","JUANJUI FERNANDO BELAUNDE",0,""],["SAN MARTIN","MOYOBAMBA","MOYOBAMBA","MOYOBAMBA CENTRO",1,""],["SAN MARTIN","MOYOBAMBA","MOYOBAMBA","MOYOBAMBA CO",1,""],["SAN MARTIN","MOYOBAMBA","SORITOR","SORITOR",1,""],["SAN MARTIN","PICOTA","PICOTA","PICOTA",1,""],["SAN MARTIN","RIOJA","ELIAS SOPLIN VARGAS","SEGUNDA JERUSALEN",1,""],["SAN MARTIN","RIOJA","NUEVA CAJAMARCA","NUEVA CAJAMARCA",1,""],["SAN MARTIN","RIOJA","PARDO MIGUEL","PARDO MIGUEL NARANJOS",1,""],["SAN MARTIN","RIOJA","RIOJA","RIOJA",1,""],["SAN MARTIN","SAN MARTIN","LA BANDA DE SHILCAYO","TARAPOTO LA BANDA",0,""],["SAN MARTIN","SAN MARTIN","MORALES","TARAPOTO JR. SARGENTO LOREZ",0,""],["SAN MARTIN","SAN MARTIN","TARAPOTO","JR LEONCIO PRADO",1,""],["SAN MARTIN","SAN MARTIN","TARAPOTO","JR. RAMON CASTILLA",1,""],["SAN MARTIN","SAN MARTIN","TARAPOTO","JR. TAHUANTINSUYO",1,""],["SAN MARTIN","SAN MARTIN","TARAPOTO","TARAPOTO CO JR ALFONSO UGARTE",0,""],["SAN MARTIN","TOCACHE","TOCACHE","AV FERNANDO BELAUNDE",1,""],["SAN MARTIN","TOCACHE","TOCACHE","JR FREDY ALIAGA CO",1,""],["SAN MARTIN","TOCACHE","UCHIZA","UCHIZA",1,""],["TACNA","TACNA","CIUDAD NUEVA","TACNA CIUDAD NUEVA",1,""],["TACNA","TACNA","CORONEL GREGORIO ALBARRACIN LANCHIPA","AV. MUNICIPE",0,""],["TACNA","TACNA","CORONEL GREGORIO ALBARRACIN LANCHIPA","VILLA SAN FR",0,""],["TACNA","TACNA","CORONEL GREGORIO ALBARRACIN LANCHIPA","VINANIS",0,""],["TACNA","TACNA","TACNA","AV EJERCITO",1,""],["TACNA","TACNA","TACNA","AV VIGIL",1,""],["TACNA","TACNA","TACNA","AV. ARIAS ARAGUEZ",1,""],["TACNA","TACNA","TACNA","POCOLLAY",1,""],["TACNA","TACNA","TACNA","TACNA CO AV. JORGE BASADRE",0,""],["TUMBES","TUMBES","CORRALES","CORRALES",0,""],["TUMBES","TUMBES","TUMBES","PAMPA GRANDE TUMBES",0,""],["TUMBES","TUMBES","TUMBES","TUMBES - AV ARICA",0,""],["TUMBES","TUMBES","TUMBES","TUMBES - AV ARICA CG",0,""],["TUMBES","TUMBES","TUMBES","TUMBES CO - PANAMERICANA NORTE KM 2360",0,""],["TUMBES","TUMBES","TUMBES","TUMBES PUYANGO",0,""],["TUMBES","ZARUMILLA","AGUAS VERDES","AGUAS VERDES",0,""],["UCAYALI","CORONEL PORTILLO","PUCALLPA CALLERIA","CALLERIA AV SAENZ PEÑA",0,""],["UCAYALI","CORONEL PORTILLO","PUCALLPA CALLERIA","CALLERIA JR JOSE =",0,""],["UCAYALI","CORONEL PORTILLO","PUCALLPA CALLERIA","CALLERIA JR JOSE GALVEZ",0,""],["UCAYALI","CORONEL PORTILLO","PUCALLPA MANANTAY","MANANTAY AV AGUAYT",0,""],["UCAYALI","CORONEL PORTILLO","PUCALLPA MANANTAY","MANANTAY AV TUPAC",0,""],["UCAYALI","CORONEL PORTILLO","PUCALLPA YARINACOCHA","PUCALLPA CO FEDE",0,""],["UCAYALI","CORONEL PORTILLO","PUCALLPA YARINACOCHA","YARINACOCHA AV",0,""],["UCAYALI","CORONEL PORTILLO","PUCALLPA YARINACOCHA","YARINACOCHA CEN",0,""],["UCAYALI","PADRE ABAD","AGUAYTIA","AGUAYTIA",1,""]];
@@ -34,6 +35,7 @@ let wspTiendaBackend = '';
 let modalidadActual = 'Shalom';
 let agenciaSeleccionadaObj = null;
 let gpsLinkCapturado = '';
+let fechaHoyPeruStr = '';
 let enviando = false;
 
 // ============================================================================
@@ -65,6 +67,42 @@ function limpiarCelularWeb(val) {
 
 function limpiarDniWeb(val) {
   return String(val || '').replace(/\D/g, '').slice(0, 8);
+}
+
+function esModoCE() {
+  const chk = document.getElementById('chkEsCE');
+  return Boolean(chk && chk.checked);
+}
+
+function detectarSiEsCE(docStr) {
+  const clean = String(docStr || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  return clean.length >= 9 && clean.length <= 12;
+}
+
+function limpiarDocumentoWeb(val, esCE) {
+  if (esCE) {
+    return String(val || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+  }
+  return limpiarDniWeb(val);
+}
+
+function esDocumentoValido(val, esCE) {
+  if (esCE) return /^[A-Z0-9]{9,12}$/.test(val);
+  return /^\d{8}$/.test(val);
+}
+
+function actualizarModoDocumentoUI(esCE) {
+  const chk = document.getElementById('chkEsCE');
+  const lbl = document.getElementById('lblDocTexto');
+  const inp = document.getElementById('dni');
+  if (chk) chk.checked = Boolean(esCE);
+  if (lbl) lbl.textContent = esCE ? 'Carnet de Extranjería (CE)' : 'DNI';
+  if (inp) {
+    inp.placeholder = esCE ? 'Número de Carnet de Extranjería' : 'Número de DNI';
+    inp.type = esCE ? 'text' : 'tel';
+    inp.inputMode = esCE ? 'text' : 'numeric';
+    inp.value = limpiarDocumentoWeb(inp.value, esCE);
+  }
 }
 
 function esNombreRecojoValido(nom) {
@@ -153,6 +191,21 @@ function mostrarAlerta(texto, tipo) {
     a.classList.add('alerta--success');
   }
   a.textContent = texto;
+}
+
+function mostrarAlertaPrimerRegistro() {
+  const a = document.getElementById('alerta');
+  a.className = 'alerta visible alerta--warn';
+  a.innerHTML = '';
+  a.appendChild(
+    document.createTextNode(
+      'Aún no tenemos tus datos guardados (es normal si es tu primer registro). Verifica que estén bien escritos y presiona '
+    )
+  );
+  const b = document.createElement('strong');
+  b.textContent = 'Continuar';
+  a.appendChild(b);
+  a.appendChild(document.createTextNode(' para seguir.'));
 }
 
 function mostrarAlertaConAcciones(texto, tipo, acciones) {
@@ -252,16 +305,20 @@ function manejarEnterCampoBusqueda(e, campo) {
 
 async function buscarClientaPorDato(campo) {
   if (clienteVerificadoEnExcel) return;
+  const esCE = esModoCE();
   const celInp = limpiarCelularWeb(document.getElementById('celular').value);
-  const dniInp = limpiarDniWeb(document.getElementById('dni').value);
+  const dniInp = limpiarDocumentoWeb(document.getElementById('dni').value, esCE);
   document.getElementById('celular').value = celInp;
   document.getElementById('dni').value = dniInp;
 
   if (campo === 'celular' && !/^9\d{8}$/.test(celInp)) {
     return mostrarAlerta('Ingresa un celular válido de 9 dígitos.', 'error');
   }
-  if (campo === 'dni' && !/^\d{8}$/.test(dniInp)) {
-    return mostrarAlerta('Ingresa un DNI válido de 8 dígitos.', 'error');
+  if (campo === 'dni' && !esDocumentoValido(dniInp, esCE)) {
+    return mostrarAlerta(
+      esCE ? 'Ingresa un CE válido (9 a 12 caracteres).' : 'Ingresa un DNI válido de 8 dígitos.',
+      'error'
+    );
   }
 
   const btnCel = document.getElementById('btnBuscarCel');
@@ -299,7 +356,10 @@ async function buscarClientaPorDato(campo) {
     } else {
       clienteVerificadoEnExcel = false;
       datosVerificados = null;
-      mostrarAlerta('No encontramos tu registro. Completa tus datos para continuar.', 'warn');
+      mostrarAlerta(
+        'Aún no tenemos tus datos guardados (es normal si es tu primer registro). Completa tus datos y presiona Continuar.',
+        'warn'
+      );
     }
   } catch (err) {
     btnCel.disabled = false;
@@ -319,17 +379,26 @@ function aplicarDatosClienteEncontrado(data, celIngresado, dniIngresado, preserv
   modoEdicionPaso1 = false;
   paso2Inicializado = false;
 
-  const dniManual = limpiarDniWeb(document.getElementById('dni').value);
+  const esCEActual = esModoCE();
+  const dniManual = limpiarDocumentoWeb(document.getElementById('dni').value, esCEActual);
   const celManual = limpiarCelularWeb(document.getElementById('celular').value);
   const nomManual = document.getElementById('nombre').value.trim();
 
   let nomBackend = String(data.nombreRecojo || '').trim();
   if (/^cel:\s*9\d{8}$/i.test(nomBackend)) nomBackend = '';
 
+  const rawDocBackend = String(data.dni || dniIngresado || dniManual || '').trim();
+  const esCEFinal =
+    preservarManuales && esDocumentoValido(dniManual, esCEActual)
+      ? esCEActual
+      : esCEActual || detectarSiEsCE(rawDocBackend);
+
+  actualizarModoDocumentoUI(esCEFinal);
+
   const dniFinal =
-    preservarManuales && /^\d{8}$/.test(dniManual)
+    preservarManuales && esDocumentoValido(dniManual, esCEActual)
       ? dniManual
-      : limpiarDniWeb(data.dni || dniIngresado || dniManual || '');
+      : limpiarDocumentoWeb(rawDocBackend, esCEFinal);
 
   const celFinal =
     preservarManuales && /^9\d{8}$/.test(celManual)
@@ -350,6 +419,7 @@ function aplicarDatosClienteEncontrado(data, celIngresado, dniIngresado, preserv
     clienteOficial: nombreOficialDetectado,
     nombreRecojo: nomFinal,
     dni: dniFinal,
+    esCE: esCEFinal,
     celular: celFinal,
     direccion: dirRaw,
     empresa: empGuardada ? detectarModalidadDesdeEmpresa(empGuardada) : dirRaw ? detectarModalidadDesdeEmpresa(dirRaw) : '',
@@ -362,6 +432,7 @@ function aplicarDatosClienteEncontrado(data, celIngresado, dniIngresado, preserv
   guardarSesionCliente({
     celular: celFinal,
     dni: dniFinal,
+    esCE: esCEFinal,
     nombreRecojo: nomFinal,
     clienteOficial: nombreOficialDetectado,
     empresa: datosVerificados.empresa,
@@ -374,11 +445,12 @@ function aplicarDatosClienteEncontrado(data, celIngresado, dniIngresado, preserv
 }
 
 function renderEstadoVerificadoPaso1() {
-  const dniVal = limpiarDniWeb(document.getElementById('dni').value);
+  const esCE = esModoCE();
+  const dniVal = limpiarDocumentoWeb(document.getElementById('dni').value, esCE);
   const celVal = limpiarCelularWeb(document.getElementById('celular').value);
   const nomVal = document.getElementById('nombre').value.trim();
 
-  const tieneDni = /^\d{8}$/.test(dniVal);
+  const tieneDni = esDocumentoValido(dniVal, esCE);
   const tieneCel = /^9\d{8}$/.test(celVal);
   const tieneNom = esNombreRecojoValido(nomVal);
   const tieneDir = Boolean(datosVerificados && datosVerificados.destino);
@@ -402,7 +474,7 @@ function renderEstadoVerificadoPaso1() {
 
   const filas = [];
   if (tieneNom) filas.push(`<div class="verified-row"><span>Nombre:</span><b>${escHTML(nomVal)}</b></div>`);
-  if (tieneDni) filas.push(`<div class="verified-row"><span>DNI:</span><b>${escHTML(dniVal)}</b></div>`);
+  if (tieneDni) filas.push(`<div class="verified-row"><span>${esCE ? 'CE' : 'DNI'}:</span><b>${escHTML(dniVal)}</b></div>`);
   if (tieneCel) filas.push(`<div class="verified-row"><span>Celular:</span><b>${escHTML(celVal)}</b></div>`);
   if (tieneDir) {
     const destShow = datosVerificados.empresa
@@ -460,6 +532,7 @@ function reiniciarBusquedaPaso1() {
   document.getElementById('celular').value = '';
   document.getElementById('dni').value = '';
   document.getElementById('nombre').value = '';
+  actualizarModoDocumentoUI(false);
 
   document.getElementById('bannerGuiaPaso1').classList.remove('hidden');
   document.getElementById('cardClienteVerificado').classList.add('hidden');
@@ -477,7 +550,8 @@ function reiniciarBusquedaPaso1() {
 }
 
 async function verificarDatosPaso1() {
-  const dni = limpiarDniWeb(document.getElementById('dni').value);
+  const esCE = esModoCE();
+  const dni = limpiarDocumentoWeb(document.getElementById('dni').value, esCE);
   const cel = limpiarCelularWeb(document.getElementById('celular').value);
   const nom = document.getElementById('nombre').value.trim().replace(/\s+/g, ' ');
   document.getElementById('dni').value = dni;
@@ -485,12 +559,18 @@ async function verificarDatosPaso1() {
   document.getElementById('nombre').value = nom;
 
   if (!/^9\d{8}$/.test(cel)) return mostrarAlerta('Ingresa un celular válido de 9 dígitos.', 'error');
-  if (!/^\d{8}$/.test(dni)) return mostrarAlerta('Ingresa un DNI válido de 8 dígitos.', 'error');
+  if (!esDocumentoValido(dni, esCE)) {
+    return mostrarAlerta(
+      esCE ? 'Ingresa un CE válido (9 a 12 caracteres).' : 'Ingresa un DNI válido de 8 dígitos.',
+      'error'
+    );
+  }
   if (!esNombreRecojoValido(nom)) return mostrarAlerta('Ingresa tu nombre y apellido.', 'error');
 
   if (clienteVerificadoEnExcel) {
     if (datosVerificados) {
       datosVerificados.dni = dni;
+      datosVerificados.esCE = esCE;
       datosVerificados.celular = cel;
       datosVerificados.nombreRecojo = nom;
     }
@@ -526,16 +606,19 @@ async function verificarDatosPaso1() {
     if (data && data.wspTienda) wspTiendaBackend = limpiarCelularWeb(data.wspTienda);
 
     if (data && data.encontrado) {
-      const dniBD = limpiarDniWeb(data.dni || '');
+      const esCEBD = detectarSiEsCE(data.dni || '');
+      const dniBD = limpiarDocumentoWeb(data.dni || '', esCEBD);
       const celBD = limpiarCelularWeb(data.celular || '');
 
-      // Conflicto: mismo celular con otro DNI registrado, o mismo DNI con otro celular registrado
+      // Conflicto: mismo celular con otro DNI/CE registrado, o mismo documento con otro celular registrado
       const conflictoDni = Boolean(dniBD && dniBD !== dni);
       const conflictoCel = Boolean(celBD && celBD !== cel);
 
       if (conflictoDni || conflictoCel) {
+        const tipoDocBD = esCEBD ? 'CE' : 'DNI';
+        const mascaraDoc = '*'.repeat(Math.max(4, dniBD.length - 4)) + dniBD.slice(-4);
         const mensajeConflicto = conflictoDni
-          ? `Dato registrado con DNI ****${dniBD.slice(-4)}.`
+          ? `Dato registrado con ${tipoDocBD} ${mascaraDoc}.`
           : `Dato registrado con Celular *****${celBD.slice(-4)}.`;
         const campoEnfocar = conflictoDni ? 'dni' : 'celular';
 
@@ -565,8 +648,8 @@ async function verificarDatosPaso1() {
     } else {
       intentosVerificacion++;
       if (intentosVerificacion === 1) {
-        mostrarAlerta('No encontramos tu registro. Revisa tus datos y vuelve a confirmar.', 'warn');
-        btn.innerText = 'Continuar con estos datos';
+        mostrarAlertaPrimerRegistro();
+        btn.innerText = 'Continuar';
       } else {
         clienteVerificadoEnExcel = false;
         nombreOficialDetectado = nom;
@@ -579,8 +662,8 @@ async function verificarDatosPaso1() {
     btn.innerText = 'Confirmar y continuar';
     intentosVerificacion++;
     if (intentosVerificacion === 1) {
-      mostrarAlerta('Sin conexión para verificar. Revisa tus datos y vuelve a confirmar.', 'warn');
-      btn.innerText = 'Continuar con estos datos';
+      mostrarAlerta('Sin conexión para verificar. Revisa tus datos y presiona Continuar.', 'warn');
+      btn.innerText = 'Continuar';
     } else {
       clienteVerificadoEnExcel = false;
       nombreOficialDetectado = nom;
@@ -878,11 +961,7 @@ function generarFechasAgenciaConCorte() {
     iter.setUTCDate(iter.getUTCDate() + 1);
   }
 
-  const fHoyStr = formatearFechaCortaUTC(peru.fechaBaseUTC);
-  opciones.push({
-    label: `Envío de emergencia — HOY ${fHoyStr} (+ S/ 8.00)`,
-    val: `EMERGENCIA|HOY ${fHoyStr}`
-  });
+  fechaHoyPeruStr = formatearFechaCortaUTC(peru.fechaBaseUTC);
 
   document.getElementById('selFechaAgencia').innerHTML = opciones
     .map(op => `<option value="${op.val}">${op.label}</option>`)
@@ -895,6 +974,17 @@ function generarFechasAgenciaConCorte() {
   } else {
     boxSalto.classList.add('hidden');
   }
+}
+
+function actualizarEstadoEmergenciaUI() {
+  const chk = document.getElementById('chkEmergencia');
+  const card = document.getElementById('cardEmergencia');
+  const sel = document.getElementById('selFechaAgencia');
+  if (!chk || !card || !sel) return;
+  const activo = Boolean(chk.checked);
+  card.classList.toggle('activa', activo);
+  sel.disabled = activo;
+  ocultarAlerta();
 }
 
 function generarFechasLibresHuanuco() {
@@ -948,9 +1038,17 @@ function capturarUbicacionGPS() {
 async function guardarYMostrarResumen(forzarShalomManual) {
   if (enviando) return;
   const permitirManual = forzarShalomManual === true;
-  const dni = limpiarDniWeb(document.getElementById('dni').value);
+  const esCE = esModoCE();
+  const dni = limpiarDocumentoWeb(document.getElementById('dni').value, esCE);
   const cel = limpiarCelularWeb(document.getElementById('celular').value);
   const nom = document.getElementById('nombre').value.trim().replace(/\s+/g, ' ');
+
+  if (!yaAceptoTerminos()) {
+    const chkTerm = document.getElementById('chkTerminos');
+    if (!chkTerm || !chkTerm.checked) {
+      return mostrarAlerta('Acepta los Términos y Política de Privacidad para continuar.', 'error');
+    }
+  }
 
   let destinoFinal = '';
   let gpsFinal = '';
@@ -1013,12 +1111,13 @@ async function guardarYMostrarResumen(forzarShalomManual) {
   if (modalidadActual === 'Delivery Huánuco') {
     diaFinal = document.getElementById('selFechaHuanuco').value;
   } else {
-    const valFec = document.getElementById('selFechaAgencia').value;
-    if (valFec.startsWith('EMERGENCIA|')) {
+    const chkEm = document.getElementById('chkEmergencia');
+    if (chkEm && chkEm.checked) {
       esEmergencia = true;
-      diaFinal = valFec.replace('EMERGENCIA|', '');
+      const fHoy = fechaHoyPeruStr || formatearFechaCortaUTC(obtenerAhoraPeru().fechaBaseUTC);
+      diaFinal = `HOY ${fHoy}`;
     } else {
-      diaFinal = valFec;
+      diaFinal = document.getElementById('selFechaAgencia').value;
     }
   }
 
@@ -1071,9 +1170,12 @@ async function guardarYMostrarResumen(forzarShalomManual) {
     if (window.MdfTemas) window.MdfTemas.ocultarLoader();
   }
 
+  marcarTerminosAceptados();
+
   guardarSesionCliente({
     celular: cel,
     dni: dni,
+    esCE: esCE,
     nombreRecojo: nom,
     clienteOficial: clienteVerificadoEnExcel ? nombreOficialDetectado : '',
     empresa: modalidadActual,
@@ -1082,21 +1184,23 @@ async function guardarYMostrarResumen(forzarShalomManual) {
     verificado: clienteVerificadoEnExcel
   });
 
+  const etiquetaDoc = esCE ? 'CE' : 'DNI';
+
   document.getElementById('boxResumenFinal').innerHTML = `
     <div class="resumen-row"><div><b>Cliente:</b> ${escHTML(nom)}</div></div>
-    <div class="resumen-row"><div><b>DNI:</b> ${escHTML(dni)}</div></div>
+    <div class="resumen-row"><div><b>${etiquetaDoc}:</b> ${escHTML(dni)}</div></div>
     <div class="resumen-row"><div><b>Celular:</b> ${escHTML(cel)}</div></div>
     <div class="resumen-row"><div><b>Modalidad:</b> ${escHTML(modalidadActual)}</div></div>
     <div class="resumen-row"><div><b>Destino:</b> ${escHTML(destinoFinal)}</div></div>
     ${modalidadActual === 'Delivery Huánuco' && gpsFinal ? '<div class="resumen-row"><div><b>GPS:</b> Ubicación adjunta</div></div>' : ''}
-    <div class="resumen-row"><div><b>Fecha de envío:</b> ${escHTML(diaFinal)}${esEmergencia ? ' (+ S/ 8.00 Emergencia)' : ''}</div></div>
+    <div class="resumen-row"><div><b>Fecha de envío:</b> ${escHTML(diaFinal)}${esEmergencia ? ' (Envío de Emergencia)' : ''}</div></div>
   `;
 
   const lineas = [
     '🌸 *SOLICITUD DE ENVÍO - MAISON DE FIORE* 🌸',
     clienteVerificadoEnExcel ? '✅ *Estado:* Clienta verificada en sistema' : '⚠️ *Estado:* Por vincular en Excel',
     `👤 *Nombre:* ${nom}`,
-    `🪪 *DNI:* ${dni}`,
+    `🪪 *${etiquetaDoc}:* ${dni}`,
     `📱 *Celular:* ${cel}`,
     `🚚 *Modalidad:* ${modalidadActual}`,
     `📍 *Destino:* ${destinoFinal}`
@@ -1109,7 +1213,7 @@ async function guardarYMostrarResumen(forzarShalomManual) {
     lineas.push('🛵 *Coordinación:* Quedo atenta para coordinar tarifa y hora de entrega.');
   } else {
     lineas.push(
-      `📅 *Fecha de Despacho:* ${diaFinal}${esEmergencia ? ' (+ S/ 8.00 Recargo Emergencia)' : ' (Despacho Normal)'}`
+      `📅 *Fecha de Despacho:* ${diaFinal}${esEmergencia ? ' (⚡ Envío de Emergencia - Costo adicional)' : ' (Despacho Normal)'}`
     );
   }
 
@@ -1119,6 +1223,51 @@ async function guardarYMostrarResumen(forzarShalomManual) {
   document.getElementById('btnEnviarWspFinal').href = urlWsp;
   document.getElementById('cardPrincipal').classList.add('hidden');
   document.getElementById('cardFinalizado').classList.remove('hidden');
+}
+
+// ============================================================================
+// TÉRMINOS, CONDICIONES Y PRIVACIDAD (SOLO PRIMERA VEZ EN EL DISPOSITIVO)
+// ============================================================================
+function yaAceptoTerminos() {
+  try {
+    return localStorage.getItem(CACHE_KEY_TERMINOS) === 'true';
+  } catch (e) {
+    return false;
+  }
+}
+
+function marcarTerminosAceptados() {
+  try {
+    localStorage.setItem(CACHE_KEY_TERMINOS, 'true');
+  } catch (e) {}
+  const bloque = document.getElementById('bloqueTerminos');
+  const chk = document.getElementById('chkTerminos');
+  if (chk) chk.checked = true;
+  if (bloque) bloque.classList.add('hidden');
+}
+
+function inicializarBloqueTerminos() {
+  const bloque = document.getElementById('bloqueTerminos');
+  const chk = document.getElementById('chkTerminos');
+  if (!bloque || !chk) return;
+  if (yaAceptoTerminos()) {
+    chk.checked = true;
+    bloque.classList.add('hidden');
+  } else {
+    bloque.classList.remove('hidden');
+  }
+}
+
+function abrirModalTerminos() {
+  const modal = document.getElementById('modalTerminos');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+}
+
+function cerrarModalTerminos() {
+  const modal = document.getElementById('modalTerminos');
+  if (!modal) return;
+  modal.classList.add('hidden');
 }
 
 // ============================================================================
@@ -1132,13 +1281,15 @@ function obtenerPrimerNombre(nom) {
 
 function guardarSesionCliente(datos) {
   try {
+    const esCE = Boolean(datos.esCE) || detectarSiEsCE(datos.dni);
     const cel = limpiarCelularWeb(datos.celular);
-    const dni = limpiarDniWeb(datos.dni);
+    const dni = limpiarDocumentoWeb(datos.dni, esCE);
     const nom = String(datos.nombreRecojo || '').trim().replace(/\s+/g, ' ');
     if (!cel && !dni) return;
     const sesion = {
       celular: cel,
       dni: dni,
+      esCE: esCE,
       nombreRecojo: esNombreRecojoValido(nom) ? nom : '',
       clienteOficial: String(datos.clienteOficial || '').trim(),
       empresa: datos.empresa ? detectarModalidadDesdeEmpresa(datos.empresa) : '',
@@ -1180,18 +1331,20 @@ function restaurarSesionGuardada() {
   }
   if (!ses || typeof ses !== 'object') return;
 
+  const esCE = Boolean(ses.esCE) || detectarSiEsCE(ses.dni);
   const cel = limpiarCelularWeb(ses.celular);
-  const dni = limpiarDniWeb(ses.dni);
+  const dni = limpiarDocumentoWeb(ses.dni, esCE);
   const nom = String(ses.nombreRecojo || '').trim().replace(/\s+/g, ' ');
   const empresa = ses.empresa ? detectarModalidadDesdeEmpresa(ses.empresa) : '';
   const destino = limpiarPrefijoEmpresaLocal(ses.destino || '');
   const gpsUrl = String(ses.gpsUrl || '').trim();
 
   const tieneCel = /^9\d{8}$/.test(cel);
-  const tieneDni = /^\d{8}$/.test(dni);
+  const tieneDni = esDocumentoValido(dni, esCE);
   const tieneNom = esNombreRecojoValido(nom);
   if (!tieneCel && !tieneDni) return;
 
+  actualizarModoDocumentoUI(esCE);
   document.getElementById('celular').value = cel;
   document.getElementById('dni').value = dni;
   document.getElementById('nombre').value = tieneNom ? nom : '';
@@ -1205,6 +1358,7 @@ function restaurarSesionGuardada() {
     clienteOficial: nombreOficialDetectado,
     nombreRecojo: tieneNom ? nom : '',
     dni: dni,
+    esCE: esCE,
     celular: cel,
     direccion: destino ? `${empresa || 'Shalom'}: ${destino}` : '',
     empresa: empresa,
@@ -1243,6 +1397,11 @@ function cerrarSesionYVolverPaso1() {
   document.getElementById('olvaDireccion').value = '';
   document.getElementById('huanucoDireccion').value = '';
   document.getElementById('huanucoReferencia').value = '';
+  const chkEm = document.getElementById('chkEmergencia');
+  if (chkEm) {
+    chkEm.checked = false;
+    actualizarEstadoEmergenciaUI();
+  }
   const btnGps = document.getElementById('btnGps');
   btnGps.classList.remove('capturado');
   btnGps.disabled = false;
@@ -1317,9 +1476,18 @@ function registrarEventos() {
   const inpDni = document.getElementById('dni');
   inpDni.addEventListener('input', () => {
     ocultarAlerta();
-    inpDni.value = limpiarDniWeb(inpDni.value);
+    inpDni.value = limpiarDocumentoWeb(inpDni.value, esModoCE());
   });
   inpDni.addEventListener('keydown', e => manejarEnterCampoBusqueda(e, 'dni'));
+
+  const chkEsCE = document.getElementById('chkEsCE');
+  if (chkEsCE) {
+    chkEsCE.addEventListener('change', () => {
+      ocultarAlerta();
+      actualizarModoDocumentoUI(chkEsCE.checked);
+      inpDni.focus();
+    });
+  }
 
   const inpNom = document.getElementById('nombre');
   inpNom.addEventListener('input', ocultarAlerta);
@@ -1370,9 +1538,48 @@ function registrarEventos() {
   document.getElementById('shlAgencia').addEventListener('change', alCambiarAgencia);
   document.getElementById('shlTipoServicio').addEventListener('change', actualizarTarjetaAgenciaShalom);
 
-  // GPS y envío final
+  // GPS, Emergencia, Términos y envío final
   document.getElementById('btnGps').addEventListener('click', capturarUbicacionGPS);
   document.getElementById('selFechaAgencia').addEventListener('change', ocultarAlerta);
+
+  const chkEmergencia = document.getElementById('chkEmergencia');
+  if (chkEmergencia) {
+    chkEmergencia.addEventListener('change', actualizarEstadoEmergenciaUI);
+  }
+
+  const chkTerminos = document.getElementById('chkTerminos');
+  if (chkTerminos) {
+    chkTerminos.addEventListener('change', ocultarAlerta);
+  }
+
+  const btnAbrirTerm = document.getElementById('btnAbrirTerminos');
+  if (btnAbrirTerm) {
+    btnAbrirTerm.addEventListener('click', e => {
+      e.preventDefault();
+      abrirModalTerminos();
+    });
+  }
+
+  const btnCerrarTermX = document.getElementById('btnCerrarTerminosX');
+  if (btnCerrarTermX) btnCerrarTermX.addEventListener('click', cerrarModalTerminos);
+
+  const backdropTerm = document.getElementById('modalTerminosBackdrop');
+  if (backdropTerm) backdropTerm.addEventListener('click', cerrarModalTerminos);
+
+  const btnAceptarModal = document.getElementById('btnAceptarDesdeModal');
+  if (btnAceptarModal) {
+    btnAceptarModal.addEventListener('click', () => {
+      const chk = document.getElementById('chkTerminos');
+      if (chk) chk.checked = true;
+      ocultarAlerta();
+      cerrarModalTerminos();
+    });
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') cerrarModalTerminos();
+  });
+
   document.getElementById('btnEnviar').addEventListener('click', () => guardarYMostrarResumen(false));
 }
 
@@ -1383,6 +1590,7 @@ document.addEventListener('DOMContentLoaded', () => {
   configurarLogoCabecera();
   configurarBotonSoporte();
   registrarEventos();
+  inicializarBloqueTerminos();
   cargarCatalogoInicial();
   inicializarDepartamentosShalom();
   generarFechasAgenciaConCorte();

@@ -12,10 +12,10 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="./css/styles.css?v=20261217">
-  <link rel="stylesheet" href="./css/temas.css?v=20261217">
-  <script src="./js/temas.js?v=20261217" defer></script>
-  <script src="./js/app.js?v=20261217" defer></script>
+  <link rel="stylesheet" href="./css/styles.css?v=20261217b">
+  <link rel="stylesheet" href="./css/temas.css?v=20261217b">
+  <script src="./js/temas.js?v=20261217b" defer></script>
+  <script src="./js/app.js?v=20261217b" defer></script>
 </head>
 <body>
   <!-- EFECTOS AMBIENTALES (NIEVE / DESTELLOS CSS PURO) -->
@@ -130,21 +130,32 @@
               id="celular"
               inputmode="numeric"
               autocomplete="tel"
+              placeholder="Número de celular"
             >
             <button type="button" id="btnBuscarCel" class="btn-buscar-inline">Buscar</button>
           </div>
         </div>
 
         <div id="wrap-dni" class="field-group">
-          <label for="dni">
-            DNI
-            <span id="tag-falta-dni" class="campo-faltante-tag hidden">Requerido</span>
-          </label>
+          <div class="doc-label-row">
+            <label for="dni" class="doc-label-main">
+              <span id="lblDocTexto">DNI</span>
+              <span id="tag-falta-dni" class="campo-faltante-tag hidden">Requerido</span>
+            </label>
+            <label class="doc-switch" for="chkEsCE">
+              <input type="checkbox" id="chkEsCE" class="doc-switch__input">
+              <span class="doc-switch__track" aria-hidden="true">
+                <span class="doc-switch__thumb"></span>
+              </span>
+              <span class="doc-switch__text">Carnet de Extranjería (CE)</span>
+            </label>
+          </div>
           <div class="input-search-row">
             <input
               type="tel"
               id="dni"
               inputmode="numeric"
+              placeholder="Número de DNI"
             >
             <button type="button" id="btnBuscarDni" class="btn-buscar-inline">Buscar</button>
           </div>
@@ -159,6 +170,7 @@
             type="text"
             id="nombre"
             autocomplete="name"
+            placeholder="Nombres y apellidos"
           >
         </div>
 
@@ -304,6 +316,31 @@
           <label for="selFechaAgencia">Fecha de envío</label>
           <select id="selFechaAgencia"></select>
           <div id="avisoSaltoCorte" class="banner-salto hidden"></div>
+
+          <!-- BLOQUE SEPARADO Y DESTACADO DE ENVÍO DE EMERGENCIA -->
+          <div id="cardEmergencia" class="emergencia-card">
+            <label class="emergencia-card__label" for="chkEmergencia">
+              <input type="checkbox" id="chkEmergencia" class="emergencia-card__check">
+              <span class="emergencia-card__body">
+                <span class="emergencia-card__title">⚡ Envío de Emergencia</span>
+                <span class="emergencia-card__desc">
+                  Despacho fuera de días habituales (Lunes/Jueves). Tiene un costo adicional más elevado.
+                </span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- TÉRMINOS, CONDICIONES Y PRIVACIDAD (SOLO PRIMERA VEZ) -->
+        <div id="bloqueTerminos" class="terminos-box">
+          <label class="terminos-check-label" for="chkTerminos">
+            <input type="checkbox" id="chkTerminos" class="terminos-check">
+            <span>
+              Acepto los
+              <button type="button" id="btnAbrirTerminos" class="terminos-link">Términos y Política de Privacidad</button>
+              para gestionar mi envío.
+            </span>
+          </label>
         </div>
 
         <button type="button" class="btn-primary" id="btnEnviar">
@@ -439,6 +476,34 @@
       </div>
       <p id="temaLoaderMsg" class="tema-loader__msg">Cargando...</p>
       <p class="tema-loader__sub">Maison de Fiore</p>
+    </div>
+  </div>
+
+  <!-- MODAL DE TÉRMINOS Y POLÍTICA DE PRIVACIDAD (LEY N° 29733 - PERÚ) -->
+  <div id="modalTerminos" class="terminos-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTerminosTitulo">
+    <div id="modalTerminosBackdrop" class="terminos-modal__backdrop"></div>
+    <div class="terminos-modal__dialog">
+      <div class="terminos-modal__header">
+        <h3 id="modalTerminosTitulo" class="terminos-modal__title">Términos y Política de Privacidad</h3>
+        <button type="button" id="btnCerrarTerminosX" class="terminos-modal__close" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="terminos-modal__content">
+        <p>
+          <strong>1. Protección de datos personales (Ley N° 29733):</strong>
+          Los datos que proporcionas (DNI o Carnet de Extranjería, celular, nombres y dirección/agencia de destino) son tratados de forma confidencial por <strong>Maison de Fiore – La Casa de Flor</strong> exclusivamente para registrar, coordinar y hacer seguimiento a tus envíos.
+        </p>
+        <p>
+          <strong>2. Uso compartido con operadores logísticos:</strong>
+          Tus datos únicamente se comparten con la empresa de transporte que tú elijas (Shalom, Olva Courier o delivery local) cuando sea indispensable para emitir la guía y entregar tu pedido.
+        </p>
+        <p>
+          <strong>3. Condiciones de despacho y pago:</strong>
+          Los despachos regulares por agencia se realizan los lunes y jueves con hora de corte a las 11:30 AM (hora Perú). Los envíos de emergencia fuera de esos días tienen un costo adicional más elevado. El costo de courier o delivery se confirma antes del despacho y la clienta es responsable de verificar que su documento y destino sean correctos.
+        </p>
+      </div>
+      <div class="terminos-modal__footer">
+        <button type="button" id="btnAceptarDesdeModal" class="btn-primary terminos-modal__btn">Aceptar y cerrar</button>
+      </div>
     </div>
   </div>
 </body>

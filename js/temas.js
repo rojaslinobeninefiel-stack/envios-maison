@@ -197,19 +197,10 @@
   }
 
   function obtenerMensajeLoader(tipo) {
-    const modo = temaActual;
-    if (modo === 'navidad') {
-      if (tipo === 'buscar' || tipo === 'verificar') return 'Buscando tus datos navideños...';
-      return 'Preparando tu envío navideño...';
-    }
-    if (modo === 'anonuevo' || modo === 'celebracion') {
-      if (tipo === 'buscar' || tipo === 'verificar') return 'Verificando tus datos para el 2027...';
-      return 'Preparando tu envío para el 2027...';
-    }
     if (tipo === 'buscar') return 'Buscando tus datos...';
-    if (tipo === 'verificar') return 'Verificando tus datos...';
-    if (tipo === 'enviar') return 'Guardando tu envío...';
-    return 'Cargando...';
+    if (tipo === 'verificar') return 'Verificando información...';
+    if (tipo === 'enviar') return 'Registrando tu envío...';
+    return 'Cargando formulario...';
   }
 
   function mostrarLoader(tipo, esSplash) {
