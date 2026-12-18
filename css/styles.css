@@ -1284,6 +1284,16 @@ input:disabled {
   border-bottom: none;
 }
 
+.resumen-row--emergencia {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #ebc9a5;
+  border-bottom: 1px solid #ebc9a5;
+  background: #fff4e8;
+  color: #8c3d0b;
+}
+
 .btn-wsp {
   display: block;
   width: 100%;

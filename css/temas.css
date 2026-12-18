@@ -441,6 +441,13 @@ body.tema-celebracion .emergencia-card__desc {
   color: #e2cfc0;
 }
 
+body.tema-anonuevo .resumen-row--emergencia,
+body.tema-celebracion .resumen-row--emergencia {
+  background: rgba(217, 125, 58, 0.2);
+  border-color: rgba(236, 159, 98, 0.55);
+  color: #f8c691;
+}
+
 body.tema-anonuevo .terminos-modal__dialog,
 body.tema-celebracion .terminos-modal__dialog {
   background: #13172b;

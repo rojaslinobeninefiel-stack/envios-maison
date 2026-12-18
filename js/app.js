@@ -1191,6 +1191,29 @@ async function guardarYMostrarResumen(forzarShalomManual) {
   });
 
   const etiquetaDoc = esCE ? 'CE' : 'DNI';
+  const fechaLimpia = String(diaFinal || '').replace(/\s*\([^)]*\)\s*/g, '').trim();
+  const esDelivery = modalidadActual === 'Delivery Huánuco';
+  const esAereo =
+    !esDelivery &&
+    ((!usarDireccionGuardada &&
+      modalidadActual === 'Shalom' &&
+      agenciaSeleccionadaObj &&
+      /a[eé]reo/i.test(document.getElementById('shlTipoServicio').value)) ||
+      /a[eé]reo/i.test(destinoFinal));
+
+  const tipoEnvioWsp = esDelivery
+    ? '🛵 *Tipo de Envío:* Delivery Local (Huánuco)'
+    : esAereo
+      ? '✈️ *Tipo de Envío:* *AÉREO*'
+      : '🚚 *Tipo de Envío:* Terrestre (Normal)';
+
+  const tipoEnvioResumenHtml = esDelivery
+    ? '🛵 <b>Tipo de Envío:</b> Delivery Local (Huánuco)'
+    : esAereo
+      ? '✈️ <b>Tipo de Envío:</b> <b>AÉREO</b>'
+      : '🚚 <b>Tipo de Envío:</b> Terrestre (Normal)';
+
+  const fechaDisplay = esDelivery ? fechaLimpia.replace(/^Huánuco\s+/i, '') : fechaLimpia;
 
   document.getElementById('boxResumenFinal').innerHTML = `
     <div class="resumen-row"><div><b>Cliente:</b> ${escHTML(nom)}</div></div>
@@ -1198,8 +1221,10 @@ async function guardarYMostrarResumen(forzarShalomManual) {
     <div class="resumen-row"><div><b>Celular:</b> ${escHTML(cel)}</div></div>
     <div class="resumen-row"><div><b>Modalidad:</b> ${escHTML(modalidadActual)}</div></div>
     <div class="resumen-row"><div><b>Destino:</b> ${escHTML(destinoFinal)}</div></div>
-    ${modalidadActual === 'Delivery Huánuco' && gpsFinal ? '<div class="resumen-row"><div><b>GPS:</b> Ubicación adjunta</div></div>' : ''}
-    <div class="resumen-row"><div><b>Fecha de envío:</b> ${escHTML(diaFinal)}${esEmergencia ? ' (Envío de Emergencia)' : ''}</div></div>
+    ${esDelivery && gpsFinal ? '<div class="resumen-row"><div>🗺️ <b>GPS:</b> Ubicación adjunta</div></div>' : ''}
+    <div class="resumen-row"><div>${tipoEnvioResumenHtml}</div></div>
+    <div class="resumen-row"><div>📅 <b>Fecha de Despacho:</b> ${escHTML(fechaDisplay)}</div></div>
+    ${esEmergencia ? '<div class="resumen-row resumen-row--emergencia"><div>🚨 <b>Prioridad:</b> <b>ENVÍO DE EMERGENCIA (S/ 8.00)</b></div></div>' : ''}
   `;
 
   const lineas = [
@@ -1211,16 +1236,16 @@ async function guardarYMostrarResumen(forzarShalomManual) {
     `🚚 *Modalidad:* ${modalidadActual}`,
     `📍 *Destino:* ${destinoFinal}`
   ];
-  if (modalidadActual === 'Delivery Huánuco' && gpsFinal) {
+  if (esDelivery && gpsFinal) {
     lineas.push(`🗺️ *Ubicación GPS:* ${gpsFinal}`);
   }
-  if (modalidadActual === 'Delivery Huánuco') {
-    lineas.push(`📅 *Fecha solicitada:* ${diaFinal}`);
+  lineas.push(tipoEnvioWsp);
+  lineas.push(`📅 *Fecha de Despacho:* ${fechaDisplay}`);
+  if (esEmergencia) {
+    lineas.push('🚨 *Prioridad:* *ENVÍO DE EMERGENCIA (S/ 8.00)*');
+  }
+  if (esDelivery) {
     lineas.push('🛵 *Coordinación:* Quedo atenta para coordinar tarifa y hora de entrega.');
-  } else {
-    lineas.push(
-      `📅 *Fecha de Despacho:* ${diaFinal}${esEmergencia ? ' (⚡ Envío de Emergencia - Costo adicional)' : ' (Despacho Normal)'}`
-    );
   }
 
   const numDestino = /^9\d{8}$/.test(wspTiendaBackend) ? wspTiendaBackend : cel;
