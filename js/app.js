@@ -998,6 +998,15 @@ function debeMostrarEmergenciaPeru(fechaRef) {
   return true;
 }
 
+function sincronizarPrecioEmergencia() {
+  const chk = document.getElementById('chkEmergencia');
+  const card = document.getElementById('cardEmergencia');
+  const lblPrecio = document.getElementById('lblPrecioEmergencia');
+  if (!lblPrecio) return;
+  const mostrar = Boolean(chk && chk.checked && card && !card.classList.contains('hidden'));
+  lblPrecio.hidden = !mostrar;
+}
+
 function actualizarVisibilidadEmergencia(fechaRef) {
   const card = document.getElementById('cardEmergencia');
   const chk = document.getElementById('chkEmergencia');
@@ -1012,6 +1021,7 @@ function actualizarVisibilidadEmergencia(fechaRef) {
     card.classList.remove('activa');
     sel.disabled = false;
   }
+  sincronizarPrecioEmergencia();
 }
 
 function actualizarEstadoEmergenciaUI() {
@@ -1023,11 +1033,13 @@ function actualizarEstadoEmergenciaUI() {
     chk.checked = false;
     card.classList.remove('activa');
     sel.disabled = false;
+    sincronizarPrecioEmergencia();
     return;
   }
   const activo = Boolean(chk.checked);
   card.classList.toggle('activa', activo);
   sel.disabled = activo;
+  sincronizarPrecioEmergencia();
   ocultarAlerta();
 }
 

@@ -436,6 +436,11 @@ body.tema-celebracion .emergencia-card__title {
   color: #f8c691;
 }
 
+body.tema-anonuevo .emergencia-precio,
+body.tema-celebracion .emergencia-precio {
+  color: #e6b27c;
+}
+
 body.tema-anonuevo .emergencia-card__desc,
 body.tema-celebracion .emergencia-card__desc {
   color: #e2cfc0;

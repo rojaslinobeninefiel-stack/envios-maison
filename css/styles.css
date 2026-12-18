@@ -897,7 +897,17 @@ input:disabled {
   font-weight: 600;
   color: #8c3d0b;
   letter-spacing: 0.15px;
-  line-height: 1.2;
+  line-height: 1.25;
+}
+
+.emergencia-precio {
+  font-weight: 500;
+  color: #a14d17;
+  white-space: nowrap;
+}
+
+.emergencia-precio[hidden] {
+  display: none;
 }
 
 /* ==========================================================================
