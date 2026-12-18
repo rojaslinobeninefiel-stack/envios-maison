@@ -120,8 +120,8 @@ function normalizarTexto(s) {
     .replace(/[\u0300-\u036f]/g, '');
 }
 
-function obtenerAhoraPeru() {
-  const ahora = new Date();
+function obtenerAhoraPeru(fechaRef) {
+  const ahora = fechaRef !== undefined ? new Date(fechaRef) : new Date();
   try {
     const partes = new Intl.DateTimeFormat('en-CA', {
       timeZone: 'America/Lima',
@@ -694,6 +694,7 @@ function prepararPaso2(textoBarra) {
   document.getElementById('pill-paso2').setAttribute('aria-selected', 'true');
   document.getElementById('txtResumenCliente').innerText = textoBarra;
   sincronizarEstadoTerminosUI();
+  actualizarVisibilidadEmergencia();
 
   if (paso2Inicializado) return;
   paso2Inicializado = true;
@@ -740,6 +741,7 @@ function activarEdicionDireccionPaso2(editar) {
     }
   }
   ocultarAlerta();
+  actualizarVisibilidadEmergencia();
 }
 
 function volverAPaso1() {
@@ -764,6 +766,7 @@ function cambiarModalidadUI(val) {
   document.getElementById('bloqueHuanuco').classList.toggle('hidden', val !== 'Delivery Huánuco');
   document.getElementById('bloqueFechaHuanuco').classList.toggle('hidden', val !== 'Delivery Huánuco');
   document.getElementById('bloqueFechaAgencia').classList.toggle('hidden', val === 'Delivery Huánuco');
+  actualizarVisibilidadEmergencia();
   ocultarAlerta();
 }
 
@@ -984,11 +987,44 @@ function generarFechasAgenciaConCorte() {
   }
 }
 
+function debeMostrarEmergenciaPeru(fechaRef) {
+  const peru = obtenerAhoraPeru(fechaRef);
+  const diaSemana = peru.fechaBaseUTC.getUTCDay(); // 0=Dom, 1=Lun, 2=Mar, 3=Mié, 4=Jue, 5=Vie, 6=Sáb
+  const minutosDelDia = peru.hour * 60 + peru.minute;
+  const esDiaDespacho = diaSemana === 1 || diaSemana === 4;
+  if (esDiaDespacho && minutosDelDia < 11 * 60 + 30) {
+    return false;
+  }
+  return true;
+}
+
+function actualizarVisibilidadEmergencia(fechaRef) {
+  const card = document.getElementById('cardEmergencia');
+  const chk = document.getElementById('chkEmergencia');
+  const sel = document.getElementById('selFechaAgencia');
+  if (!card || !chk || !sel) return;
+
+  const visible = modalidadActual !== 'Delivery Huánuco' && debeMostrarEmergenciaPeru(fechaRef);
+  card.classList.toggle('hidden', !visible);
+
+  if (!visible) {
+    chk.checked = false;
+    card.classList.remove('activa');
+    sel.disabled = false;
+  }
+}
+
 function actualizarEstadoEmergenciaUI() {
   const chk = document.getElementById('chkEmergencia');
   const card = document.getElementById('cardEmergencia');
   const sel = document.getElementById('selFechaAgencia');
   if (!chk || !card || !sel) return;
+  if (card.classList.contains('hidden')) {
+    chk.checked = false;
+    card.classList.remove('activa');
+    sel.disabled = false;
+    return;
+  }
   const activo = Boolean(chk.checked);
   card.classList.toggle('activa', activo);
   sel.disabled = activo;
@@ -1118,11 +1154,15 @@ async function guardarYMostrarResumen(forzarShalomManual) {
     diaFinal = document.getElementById('selFechaHuanuco').value;
   } else {
     const chkEm = document.getElementById('chkEmergencia');
-    if (chkEm && chkEm.checked) {
+    const emergenciaPermitida = debeMostrarEmergenciaPeru();
+    if (chkEm && chkEm.checked && emergenciaPermitida) {
       esEmergencia = true;
       const fHoy = fechaHoyPeruStr || formatearFechaCortaUTC(obtenerAhoraPeru().fechaBaseUTC);
       diaFinal = `HOY ${fHoy}`;
     } else {
+      if (chkEm && !emergenciaPermitida) {
+        actualizarVisibilidadEmergencia();
+      }
       diaFinal = document.getElementById('selFechaAgencia').value;
     }
   }
@@ -1683,5 +1723,7 @@ document.addEventListener('DOMContentLoaded', () => {
   generarFechasAgenciaConCorte();
   generarFechasLibresHuanuco();
   restaurarSesionGuardada();
+  actualizarVisibilidadEmergencia();
+  setInterval(() => actualizarVisibilidadEmergencia(), 30000);
   sincronizarCatalogoEnSegundoPlano();
 });
